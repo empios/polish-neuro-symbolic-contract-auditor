@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, compiler, or benchmark suite, please cite the accompanying preprint."
+title: "Neuro-Symbolic Legal AI with Verifiable Rewards: Zero-Human-Data Contract Auditing and Three-Valued Full-Document Verification for Polish Law and the EU AI Act"
+type: software
+authors:
+  - family-names: "Włodarczyk"
+    given-names: "Paweł"
+    affiliation: "Independent Researcher | CodeWorks (codeworks-it.pl)"
+    website: "https://codeworks-it.pl"
+repository-code: "https://github.com/empios/polish-neuro-symbolic-contract-auditor"
+url: "https://codeworks-it.pl"
+license: MIT
+year: 2026
+keywords:
+  - neuro-symbolic-ai
+  - legal-nlp
+  - polish-law
+  - eu-ai-act
+  - bielik
+  - rules-as-code
+  - kleene-logic
+  - gbnf
+  - grpo
+  - llama-cpp

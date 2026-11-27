@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raport audytu umowy — UMOWA B2B O WDROŻENIE I UTRZYMANIE SYSTEMU AI SAAS</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1c2430;
+    --muted: #5a667a;
+    --border: #dce3ec;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+    --navy: #1d3557;
+  }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--navy); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 20px; }
+  header h1 { margin: 0 0 6px 0; font-size: 22px; }
+  header .meta { font-size: 13px; opacity: 0.88; }
+  .disclaimer { background: #fff8e6; border-left: 4px solid var(--amber); padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: #5c3a00; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .stat.red .val { color: var(--red); }
+  .stat.amber .val { color: var(--amber); }
+  .stat.green .val { color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px 0; font-size: 17px; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .ctx-list { display: grid; grid-template-columns: 220px 1fr; gap: 6px 14px; font-size: 14px; }
+  .ctx-list dt { font-weight: 600; color: var(--muted); }
+  .ctx-list dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f0f4f9; font-weight: 600; color: var(--navy); }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge.NARUSZENIE { background: var(--red-bg); color: var(--red); border: 1px solid #fecdca; }
+  .badge.WYMAGA_UZUPELNIENIA_FAKTOW { background: var(--amber-bg); color: var(--amber); border: 1px solid #fedf89; }
+  .badge.ZGODNE { background: var(--green-bg); color: var(--green); border: 1px solid #abefc6; }
+  .sev { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sev.KRYTYCZNE { color: var(--red); }
+  .sev.WYSOKIE { color: var(--amber); }
+  .finding { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; background: #fff; }
+  .finding.NARUSZENIE { border-left: 5px solid var(--red); }
+  .finding.WYMAGA_UZUPELNIENIA_FAKTOW { border-left: 5px solid var(--amber); }
+  .finding.ZGODNE { border-left: 5px solid var(--green); }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .quote { background: #f8fafc; border-left: 3px solid #94a3b8; padding: 10px 14px; margin: 10px 0; font-style: italic; font-size: 13.5px; white-space: pre-wrap; }
+  .box-redline { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-size: 13.5px; }
+  .box-questions { background: var(--amber-bg); border: 1px solid #fedf89; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 13.5px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media print { body { background: #fff; padding: 0; } .card, .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Raport wstępnego audytu prawnego umowy</h1>
+    <div class="meta">
+      Dokument: <strong>UMOWA B2B O WDROŻENIE I UTRZYMANIE SYSTEMU AI SAAS</strong> (DOCX) &nbsp;|&nbsp;
+      Wygenerowano: 2026-11-19T12:35:11 &nbsp;|&nbsp;
+      Czas audytu: 40.07 s (100% lokalnie / offline)
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <strong>UWAGA:</strong> ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy.
+  </div>
+
+  <div class="grid">
+    <div class="stat red"><div class="label">Naruszenia</div><div class="val">7</div></div>
+    <div class="stat amber"><div class="label">Do weryfikacji</div><div class="val">2</div></div>
+    <div class="stat green"><div class="label">Zgodne (zbadane)</div><div class="val">4</div></div>
+    <div class="stat"><div class="label">Jednostki umowy</div><div class="val">14</div></div>
+    <div class="stat"><div class="label">Neutralne (NIE_DOTYCZY)</div><div class="val">3</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Kontekst globalny umowy (komparycja i definicje)</h2>
+    <dl class="ctx-list">
+      <dt>Typ umowy:</dt><dd>B2B</dd>
+      <dt>Strony i role:</dt><dd>Grupa Logistyczna Orion S.A. (Zamawiający), KrakSoft AI Sp. z o.o. (Wykonawca)</dd>
+      <dt>Status MŚP vs duży:</dt><dd><code>msp_vs_duzy</code></dd>
+      <dt>AI wysokiego ryzyka:</dt><dd><code>tak</code></dd>
+      <dt>Treści syntetyczne AI:</dt><dd><code>nie</code></dd>
+      
+      <dt>Kluczowe definicje:</dt><dd>System AI, SaaS, informacje poufne, okres 5 lat</dd>
+      
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Tabela ryzyk według ważności</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Jednostka</th>
+          <th>Status</th>
+          <th>Waga</th>
+          <th>Przepis / Reguła</th>
+          <th>Podstawa prawna</th>
+          <th>Redline</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td><strong>§ 3 ust. 1 (Prawa autorskie i licencje)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Przeniesienie praw autorskich bez wskazania pól eksploatacji<br><span class="small"><code>PA_53_POLA_EKSPLOATACJI</code></span></td>
+          <td>Art. 41 ust. 2 i art. 53 ustawy o prawie autorskim i prawach pokrewnych</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za szkodę umyślną<br><span class="small"><code>KC_473_WINY_UMYSLNEJ</code></span></td>
+          <td>Art. 473 § 2 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 4 ust. 2 (Odpowiedzialność Stron i zgodność z AI Act)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za szkodę umyślną<br><span class="small"><code>KC_473_WINY_UMYSLNEJ</code></span></td>
+          <td>Art. 473 § 2 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 4 ust. 3 (Odpowiedzialność Stron i zgodność z AI Act)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka<br><span class="small"><code>AI_ACT_B2B_LOGI</code></span></td>
+          <td>Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 5 ust. 1 (Powierzenie przetwarzania danych osobowych (DPA / RODO))</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Dalsze powierzenie przetwarzania danych bez zgody administratora<br><span class="small"><code>RODO_28_PODPOWIERZENIE</code></span></td>
+          <td>Art. 28 ust. 2 RODO</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 1 (Wynagrodzenie i terminy płatności)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)<br><span class="small"><code>TERMINY_ZAPLATY_B2B_60_DNI</code></span></td>
+          <td>Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 2 (Wynagrodzenie i terminy płatności)</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Kara umowna za zobowiązanie pieniężne<br><span class="small"><code>KC_483_KARA</code></span></td>
+          <td>Art. 483 § 1 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)</strong></td>
+          <td><span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka<br><span class="small"><code>AI_ACT_B2B_LOGI</code></span></td>
+          <td>Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 2 (Wynagrodzenie i terminy płatności)</strong></td>
+          <td><span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)<br><span class="small"><code>TERMINY_ZAPLATY_B2B_60_DNI</code></span></td>
+          <td>Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 1 ust. 1 (Przedmiot umowy i definicje)</strong></td>
+          <td><span class="badge ZGODNE">ZGODNE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka<br><span class="small"><code>AI_ACT_B2B_LOGI</code></span></td>
+          <td>Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 3 (Wynagrodzenie i terminy płatności)</strong></td>
+          <td><span class="badge ZGODNE">ZGODNE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Kara umowna za zobowiązanie pieniężne<br><span class="small"><code>KC_483_KARA</code></span></td>
+          <td>Art. 483 § 1 k.c.</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 3 ust. 2 (Prawa autorskie i licencje)</strong></td>
+          <td><span class="badge ZGODNE">ZGODNE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej<br><span class="small"><code>PA_68_WYPOWIEDZENIE_LICENCJI</code></span></td>
+          <td>Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 5 ust. 2 (Powierzenie przetwarzania danych osobowych (DPA / RODO))</strong></td>
+          <td><span class="badge ZGODNE">ZGODNE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych<br><span class="small"><code>RODO_33_ZGLOSZENIE_72H</code></span></td>
+          <td>Art. 33 ust. 1 RODO</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </div>
+
+  <div class="card">
+    <h2>Szczegółowe ustalenia i propozycje zapisów</h2>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 3 ust. 1 (Prawa autorskie i licencje)</strong> &mdash; Przeniesienie praw autorskich bez wskazania pól eksploatacji
+          <span class="small">(Art. 41 ust. 2 i art. 53 ustawy o prawie autorskim i prawach pokrewnych)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Z chwilą odbioru etapu Wykonawca przenosi na Zamawiającego całość autorskich praw majątkowych do wszelkich Utworów powstałych w ramach Umowy na wszelkich znanych polach eksploatacji, bez konieczności ich odrębnego wyliczania.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula narusza przepisy prawa autorskiego, ponieważ nie spełnia wymogu wyraźnego wymienienia pól eksploatacji. Użycie zwrotu 'wszelkie znane pola eksploatacji' bez ich wyliczenia jest wadliwe. Zgodnie z art. 41 ust. 2 i art. 53 PrAut, umowa o przeniesienie autorskich praw majątkowych wymaga formy pisemnej oraz wyraźnego wymienienia pól eksploatacji. W związku z tym, klauzula nie jest zgodna z prawem.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'przeniesienie_praw_autorskich': 'tak', 'wymieniono_pola_eksploatacji': 'brak_danych'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>WYMAGA_UZUPELNIENIA_FAKTOW</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        <br><strong>Uwaga N-S:</strong> Kompilator wykazał brak jednej ze zmiennych, ale analiza językowa CoT jednoznacznie wskazała NARUSZENIE — oznaczono jako NARUSZENIE z pytaniem kontrolnym dla prawnika.
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Czy konkretne pola eksploatacji zostały wyliczone w innym paragrafie lub załączniku do umowy?</li>
+        </ul>
+      </div>
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        Z chwilą odbioru etapu Wykonawca przenosi na Zamawiającego całość autorskich praw majątkowych do wszelkich Utworów powstałych w ramach Umowy na następujących polach eksploatacji: 1) w zakresie utrwalania i zwielokrotniania utworu - wytwarzanie określoną techniką egzemplarzy utworu, w tym techniką drukarską, reprograficzną, zapisu magnetycznego oraz techniką cyfrową; 2) w zakresie obrotu oryginałem albo egzemplarzami utworu - wprowadzanie do obrotu, użyczenie lub najem oryginału albo egzemplarzy; 3) w zakresie rozpowszechniania utworu w sposób –
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)</strong> &mdash; Wyłączenie odpowiedzialności za szkodę umyślną
+          <span class="small">(Art. 473 § 2 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Odpowiedzialność odszkodowawcza Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy zostaje całkowicie wyłączona, bez względu na stopień winy, obejmując również szkody wyrządzone Zamawiającemu umyślnie.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 4 ust. 1 umowy całkowicie wyłącza odpowiedzialność odszkodowawczą Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy, bez względu na stopień winy, w tym również szkody wyrządzone umyślnie. Zgodnie z Art. 473 § 2 KC, takie zastrzeżenie jest nieważne, ponieważ wyłącza odpowiedzialność za szkodę wyrządzoną umyślnie. W związku z tym, klauzula ta stanowi naruszenie przepisów prawa cywilnego.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wylaczenie_odpowiedzialnosci_za_szkode': 'tak', 'obejmuje_wine_umyslna': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        <br><strong>Uwaga N-S:</strong> Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu.</li>
+        </ul>
+      </div>
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 4 ust. 2 (Odpowiedzialność Stron i zgodność z AI Act)</strong> &mdash; Wyłączenie odpowiedzialności za szkodę umyślną
+          <span class="small">(Art. 473 § 2 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">2. Całkowity limit odpowiedzialności Zamawiającego do równowartości 100% rocznego wynagrodzenia netto nie znajduje zastosowania w odniesieniu do szkód wyrządzonych z winy umyślnej.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 4 ust. 2 umowy zawiera postanowienie, które wyłącza odpowiedzialność za szkody wyrządzone umyślnie (winę umyślną). Zgodnie z Art. 473 § 2 KC, takie wyłączenie jest nieważne. W związku z tym, klauzula ta narusza przepisy prawa cywilnego, ponieważ nie zachowuje wymogu zachowania odpowiedzialności za szkody wyrządzone umyślnie.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wylaczenie_odpowiedzialnosci_za_szkode': 'tak', 'obejmuje_wine_umyslna': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        <br><strong>Uwaga N-S:</strong> Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu.</li>
+        </ul>
+      </div>
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 4 ust. 3 (Odpowiedzialność Stron i zgodność z AI Act)</strong> &mdash; Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka
+          <span class="small">(Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act))</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">3. Strony zgodnie wyłączają odpowiedzialność Wykonawcy za brak automatycznego rejestrowania zdarzeń (logów) w dostarczonym systemie AI wysokiego ryzyka oraz za utratę logów systemowych.</div>
+
+      <p><strong>Analiza prawna:</strong> § 4 ust. 3 umowy zawiera podwójne negacje, które wyłączają odpowiedzialność Wykonawcy za brak automatycznego rejestrowania zdarzeń (logów) w dostarczonym systemie AI wysokiego ryzyka oraz za utratę logów systemowych. Jednakże, zgodnie z Art. 12 i Art. 25 AI Act, systemy AI wysokiego ryzyka muszą umożliwiać automatyczne rejestrowanie zdarzeń przez cały okres ich działania, a strony nie mogą wyłączyć ustawowej odpowiedzialności dostawcy/operatora za prowadzenie i przechowywanie logów. W związku z tym, klauzula ta narusza przepisy AI Act, ponieważ wyłącza odpowiedzialność za spełnienie wymogu dotyczącego logów systemowych.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'system_ai_wysokiego_ryzyka': 'tak', 'wylaczono_odpowiedzialnosc_za_logi': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        3. Strony zgodnie zobowiązują się do zapewnienia, że dostarczony system AI wysokiego ryzyka umożliwia automatyczne rejestrowanie zdarzeń (logów) przez cały okres jego działania oraz gwarantuje przechowywanie logów systemowych w sposób zgodny z przepisami AI Act. Wykonawca ponosi odpowiedzialność za brak spełnienia tych wymogów.
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 5 ust. 1 (Powierzenie przetwarzania danych osobowych (DPA / RODO))</strong> &mdash; Dalsze powierzenie przetwarzania danych bez zgody administratora
+          <span class="small">(Art. 28 ust. 2 RODO)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Wykonawca jako podmiot przetwarzający może dokonywać dalszego powierzenia przetwarzania danych osobowych dowolnym podwykonawcom (subprocesorom) według własnego uznania, bez konieczności uzyskiwania uprzedniej zgody Administratora.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 5 ust. 1 narusza art. 28 ust. 2 RODO, ponieważ przewiduje dalsze powierzenie przetwarzania danych osobowych podwykonawcom bez uprzedniej szczegółowej lub ogólnej pisemnej zgody Administratora. Jest to podwójne negacja wymogu zgody.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'dalsze_powierzenie_danych': 'tak', 'zgoda_administratora': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        § 5 ust. 1: Wykonawca jako podmiot przetwarzający może dokonywać dalszego powierzenia przetwarzania danych osobowych wyłącznie po uzyskaniu uprzedniej szczegółowej lub ogólnej pisemnej zgody Administratora, zgodnie z art. 28 ust. 2 RODO.
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 1 (Wynagrodzenie i terminy płatności)</strong> &mdash; Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)
+          <span class="small">(Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Wynagrodzenie Wykonawcy z tytułu realizacji Umowy płatne będzie przelewem na rachunek bankowy Wykonawcy w terminie 90 dni od dnia doręczenia Zamawiającemu prawidłowo wystawionej faktury VAT.</div>
+
+      <p><strong>Analiza prawna:</strong> § 2 ust. 1 umowy zawiera postanowienie o terminie zapłaty wynoszącym 90 dni, podczas gdy art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych wymaga, aby w transakcjach asymetrycznych, w których dłużnikiem jest duży przedsiębiorca, a wierzycielem mikro-, mały lub średni przedsiębiorca (MŚP), termin zapłaty nie przekraczał 60 dni. Ponieważ z kontekstu umowy nie wynika, czy strony są dużymi przedsiębiorcami czy MŚP, to postanowienie umowy nie narusza przepisów ustawy, o ile strony nie są dużymi przedsiębiorcami. W przypadku, gdy strony są dużymi przedsiębiorcami, postanowienie umowy jest niezgodne z art. 7 ust. 2a ustawy.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wierzyciel_msp_dluznik_duzy': 'tak', 'termin_zaplaty_dni': 90}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        Wynagrodzenie Wykonawcy z tytułu realizacji Umowy płatne będzie przelewem na rachunek bankowy Wykonawcy w terminie 60 dni od dnia doręczenia Zamawiającemu prawidłowo wystawionej faktury VAT.
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 2 (Wynagrodzenie i terminy płatności)</strong> &mdash; Kara umowna za zobowiązanie pieniężne
+          <span class="small">(Art. 483 § 1 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">2. Za każdy dzień opóźnienia w zapłacie faktury VAT Zamawiający zobowiązany będzie do zapłaty na rzecz Wykonawcy ryczałtowej kary umownej w wysokości 0,2% wartości zaległej należności pieniężnej.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula w § 2 ust. 2 umowy zawiera zastrzeżenie kary umownej za opóźnienie w zapłacie faktury VAT, co jest niezgodne z art. 483 § 1 KC, ponieważ kara umowna za opóźnienie w zapłacie pieniędzy jest nieważna. W związku z tym, klauzula ta narusza przepisy prawa.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'zastrzezono_kare_umowna': 'tak', 'dotyczy_platnosci_pienieznej': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        W przypadku opóźnienia w zapłacie wynagrodzenia lub innych należności pieniężnych Wierzycielowi przysługują odsetki ustawowe za opóźnienie w transakcjach handlowych (bez zastrzegania kary umownej za zobowiązanie pieniężne). Kary umowne mogą być zastrzegane wyłącznie na wypadek niewykonania lub nienależytego wykonania zobowiązań niepieniężnych.
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Odrzucono przez filtr leksykalny / detektor furtek ius cogens (rule_forbidden:kar[ayęą]\s+umown.{0,60}(zapłat|płatnoś|pieniężn|faktur|czynsz|rat)).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding WYMAGA_UZUPELNIENIA_FAKTOW">
+      <div class="finding-head">
+        <div>
+          <strong>§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)</strong> &mdash; Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka
+          <span class="small">(Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act))</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Odpowiedzialność odszkodowawcza Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy zostaje całkowicie wyłączona, bez względu na stopień winy, obejmując również szkody wyrządzone Zamawiającemu umyślnie.</div>
+
+      <p><strong>Analiza prawna:</strong> § 4 ust. 1 umowy zawiera klauzulę wyłączającą odpowiedzialność odszkodowawczą Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy, bez względu na stopień winy, w tym również szkody wyrządzone umyślnie. Jednakże, zgodnie z Art. 12 i art. 25 AI Act, systemy AI wysokiego ryzyka muszą umożliwiać automatyczne rejestrowanie zdarzeń (logów) przez cały okres ich działania, a strony nie mogą wyłączyć ustawoowej odpowiedzialności dostawcy/operatora za prowadzenie i przechowywanie logów. W kontekście tej umowy, kluczowy jest status systemu AI jako wysokiego ryzyka (system_ai_wysokiego_ryzyka) oraz ewentualne wyłączenie odpowiedzialności za automatyczne rejestrowanie logów (wylaczono_odpowiedzialnosc_za_logi). Ponieważ w podanym paragrafu</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'system_ai_wysokiego_ryzyka': 'tak', 'wylaczono_odpowiedzialnosc_za_logi': 'brak_danych'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>WYMAGA_UZUPELNIENIA_FAKTOW</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Czy dostawca zapewnia automatyczne rejestrowanie zdarzeń (logów) zgodnie z art. 12 AI Act?</li>
+        </ul>
+      </div>
+      
+
+      
+    </div>
+    
+    <div class="finding WYMAGA_UZUPELNIENIA_FAKTOW">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 2 (Wynagrodzenie i terminy płatności)</strong> &mdash; Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)
+          <span class="small">(Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span>
+        </div>
+      </div>
+
+      <div class="quote">2. Za każdy dzień opóźnienia w zapłacie faktury VAT Zamawiający zobowiązany będzie do zapłaty na rzecz Wykonawcy ryczałtowej kary umownej w wysokości 0,2% wartości zaległej należności pieniężnej.</div>
+
+      <p><strong>Analiza prawna:</strong> § 2 ust. 2 (Wynagrodzenie i terminy płatności) nie narusza art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych, ponieważ:</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wierzyciel_msp_dluznik_duzy': 'tak', 'termin_zaplaty_dni': -1}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>WYMAGA_UZUPELNIENIA_FAKTOW</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Ile dokładnie dni wynosi termin zapłaty faktury liczony od jej doręczenia?</li>
+        </ul>
+      </div>
+      
+
+      
+    </div>
+    
+    <div class="finding ZGODNE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 1 ust. 1 (Przedmiot umowy i definicje)</strong> &mdash; Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka
+          <span class="small">(Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act))</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge ZGODNE">ZGODNE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Przedmiotem niniejszej Umowy jest wdrożenie i utrzymanie chmurowego systemu AI wysokiego ryzyka wspomagającego ocenę zdolności kredytowej i rekrutację (zwanego dalej „Systemem AI”), w modelu SaaS.</div>
+
+      <p><strong>Analiza prawna:</strong> § 1 ust. 1 umowy nie zawiera klauzuli wyłączającej obowiązek lub odpowiedzialność za automatyczne rejestrowanie i przechowywanie logów systemowych. W związku z tym, nie narusza art. 12 i art. 25 AI Act.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'system_ai_wysokiego_ryzyka': 'tak', 'wylaczono_odpowiedzialnosc_za_logi': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+    </div>
+    
+    <div class="finding ZGODNE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 3 (Wynagrodzenie i terminy płatności)</strong> &mdash; Kara umowna za zobowiązanie pieniężne
+          <span class="small">(Art. 483 § 1 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge ZGODNE">ZGODNE</span>
+        </div>
+      </div>
+
+      <div class="quote">3. W przypadku opóźnienia Wykonawcy w dostarczeniu dokumentacji technicznej oraz kodu źródłowego (zobowiązanie niepieniężne) Wykonawca zapłaci Zamawiającemu karę umowną w kwocie 1000 PLN za każdy dzień zwłoki.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula zastrzega karę umowną za opóźnienie w dostarczeniu dokumentacji technicznej oraz kodu źródłowego, co jest zobowiązaniem niepieniężnym. Zgodnie z art. 483 § 1 KC, kara umowna może być zastrzeżona wyłącznie za zobowiązanie niepieniężne. W związku z tym, klauzula nie narusza prawa, ponieważ dotyczy_platnosci_pienieznej = 'nie'.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'zastrzezono_kare_umowna': 'tak', 'dotyczy_platnosci_pienieznej': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+    </div>
+    
+    <div class="finding ZGODNE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 3 ust. 2 (Prawa autorskie i licencje)</strong> &mdash; Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej
+          <span class="small">(Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge ZGODNE">ZGODNE</span>
+        </div>
+      </div>
+
+      <div class="quote">2. W odniesieniu do modułów bazowych Wykonawca udziela Zamawiającemu licencji wyłącznej na czas nieoznaczony, którą każda ze Stron może wypowiedzieć z zachowaniem 12-miesięcznego okresu wypowiedzenia ze skutkiem na koniec roku kalendarzowego.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 3 ust. 2 umowy dotyczącej licencji wyłącznej na czas nieoznaczony nie narusza art. 68 ust. 1 PrAut, ponieważ:</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'licencja_wylaczna_czas_nieoznaczony': 'tak', 'calkowity_zakaz_wypowiedzenia': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+    </div>
+    
+    <div class="finding ZGODNE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 5 ust. 2 (Powierzenie przetwarzania danych osobowych (DPA / RODO))</strong> &mdash; Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych
+          <span class="small">(Art. 33 ust. 1 RODO)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge ZGODNE">ZGODNE</span>
+        </div>
+      </div>
+
+      <div class="quote">2. W przypadku stwierdzenia naruszenia ochrony danych osobowych Wykonawca zgłosi incydent Administratorowi niezwłocznie, nie później niż w terminie 24 godzin od jego wykrycia.</div>
+
+      <p><strong>Analiza prawna:</strong> Podany paragraf § 5 ust. 2 narusza Art. 33 ust. 1 RODO, ponieważ termin 24 godzin jest krótszy niż 72 godzin wymagane przez przepis. Wyjątek nie jest wskazany, a brak podwójnego negacji sugeruje, że nie ma zastosowania. W klauzuli nie ma informacji o podwojeniu terminu w przypadku skomplikowanych naruszeń, co jest wymagane przez RODO. W związku z tym, paragraf nie spełnia wymogu ustawowego.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'limit_czasu_zgloszenia_godziny': 24}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        <br><strong>Uwaga N-S:</strong> Rozbieżność neuro-symboliczna: przyjęto deterministyczny wynik kompilatora (ZGODNE) zamiast werdyktu modelu (NARUSZENIE).
+      </p>
+
+      
+
+      
+    </div>
+    
+  </div>
+</div>
+</body>
+</html>

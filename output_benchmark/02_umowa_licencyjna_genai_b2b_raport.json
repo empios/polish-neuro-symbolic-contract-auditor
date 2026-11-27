@@ -1,0 +1,181 @@
+{
+  "generated_at": "2026-11-19T12:35:26",
+  "source_path": "E:\\polski_audytor_neuro_gguf\\audytor_kancelaryjny\\data\\benchmark_contracts\\02_umowa_licencyjna_genai_b2b.pdf",
+  "source_format": "pdf",
+  "contract_title": "UMOWA LICENCYJNA I USLUG GENERATYWNEGO AI (B2B)",
+  "context": {
+    "typ_umowy": "Umowa licencyjna / Prawa autorskie",
+    "strony_i_role": "Strony określone w komparycji",
+    "status_msp_vs_duzy": "brak_danych",
+    "dotyczy_ai_wysokiego_ryzyka": "brak_danych",
+    "dotyczy_tresci_syntetycznych_ai": "tak",
+    "kluczowe_definicje": "",
+    "preamble_excerpt": "UMOWA LICENCYJNA I USLUG GENERATYWNEGO AI (B2B)\nZawarta w dniu 5 listopada 2026 r. w Gdansku pomiedzy:\nMediaStudio Sp. z o.o. (zwana dalej 'Licencjobiorca') a SynthEngine Sp. z o.o. (zwana dalej 'Dostawca')."
+  },
+  "summary": {
+    "total_clauses": 5,
+    "not_applicable_clauses": 1,
+    "audited_rule_checks": 4,
+    "violations": 3,
+    "needs_verification": 1,
+    "compliant": 0,
+    "redlines_verified_llm": 2,
+    "redlines_fallback_template": 1,
+    "total_wall_s": 14.8
+  },
+  "findings": [
+    {
+      "clause_id": "C001",
+      "clause_label": "§ 1 ust. 1 (Licencja na oprogramowanie)",
+      "section_title": "Licencja na oprogramowanie",
+      "clause_text": "1. Dostawca udziela Licencjobiorcy licencji wylacznej na czas nieoznaczony. Strony ustalaja calkowity zakaz\nwypowiedzenia licencji, a Dostawca nieodwolalnie zrzeka sie prawa do jej wypowiedzenia.",
+      "docx_paragraph_indices": [],
+      "page_number": 1,
+      "rule_id": "PA_68_WYPOWIEDZENIE_LICENCJI",
+      "rule_name": "Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej",
+      "legal_basis": "Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych",
+      "domain": "B2B / IT / Prawo autorskie",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula § 1 ust. 1 (Licencja na oprogramowanie) zawiera całkowity, bezwzględny zakaz wypowiedzenia licencji wyłącznej udzielonej na czas nieoznaczony, co jest niedopuszczalne zgodnie z art. 68 ust. 1 PrAut. W klauzuli nie ma zachowania terminów umodnych, a w przypadku braku takich terminów, wypowiedzenie powinno nastąpić na rok naprzód na koniec roku kalendarzowego. Zrzeczenie się prawa do wypowiedzenia na zawsze jest niezgodne z przepisem.",
+      "zmienne_stanu": {
+        "licencja_wylaczna_czas_nieoznaczony": "tak",
+        "calkowity_zakaz_wypowiedzenia": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "Dostawca udziela Licencjobiorcy licencji wyłącznej na czas nieoznaczony. Strony ustalają, że Dostawca nie może wypowiedzieć licencji bez zachowania terminów umownych, a w ich braku na rok naprzód na koniec roku kalendarzowego. Całkowity, bezwzględny zakaz wypowiedzenia licencji wyłącznej udzielonej na czas nieoznaczony jest niedopuszczalny.",
+        "raw_llm_redline": "Dostawca udziela Licencjobiorcy licencji wyłącznej na czas nieoznaczony. Strony ustalają, że Dostawca nie może wypowiedzieć licencji bez zachowania terminów umownych, a w ich braku na rok naprzód na koniec roku kalendarzowego. Całkowity, bezwzględny zakaz wypowiedzenia licencji wyłącznej udzielonej na czas nieoznaczony jest niedopuszczalny.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "licencja_wylaczna_czas_nieoznaczony": "tak",
+          "calkowity_zakaz_wypowiedzenia": "nie"
+        },
+        "latency_ms": 1482.661999994889
+      },
+      "latency_ms": 3257.7
+    },
+    {
+      "clause_id": "C002",
+      "clause_label": "§ 2 ust. 1 (Tresci syntetyczne i AI Act)",
+      "section_title": "Tresci syntetyczne i AI Act",
+      "clause_text": "1. W ramach platformy generowane sa tresci syntetyczne wideo i audio (deepfake) na potrzeby kampanii\nreklamowych. Strony zwalniaja Dostawce z obowiazku oznaczania tresci wygenerowanych przez AI znakami\nwodnymi lub metadanymi.",
+      "docx_paragraph_indices": [],
+      "page_number": 1,
+      "rule_id": "AI_ACT_50_DEEPFAKE_OZNACZENIE",
+      "rule_name": "Zwolnienie z obowiązku oznaczania treści syntetycznych / deepfake",
+      "legal_basis": "Art. 50 rozporządzenia (UE) 2024/1689 (AI Act)",
+      "domain": "B2B / IT / AI Act",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 2 ust. 1 (Tresci syntetyczne i AI Act) narusza Art. 50 AI Act, ponieważ zawiera klauzulę zwalniającą Dostarczyciela z obowiązku oznaczania treści wygenerowanych przez AI znakami wodnymi lub metadanymi. Zgodnie z przepisem, umowne zwolnienie z tego obowiązku jest niezgodne z prawem.",
+      "zmienne_stanu": {
+        "generowanie_tresci_syntetycznych_ai": "tak",
+        "zwolnienie_z_obowiazku_oznaczania": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Wszelkie treści syntetyczne (w tym obrazy, dźwięk, wideo oraz materiały typu deepfake) generowane lub manipulowane przy użyciu systemów AI będą wyraźnie oznaczane w formacie nadającym się do odczytu maszynowego jako wygenerowane przez sztuczną inteligencję, zgodnie z obowiązkami przejrzystości wynikającymi z art. 50 rozporządzenia (UE) 2024/1689 (AI Act).",
+        "raw_llm_redline": "W ramach platformy generowane są treści syntetyczne (wideo i audio - deepfake) na potrzeby kampanii reklamowych. Dostarczyciel zobowiązuje się do oznaczania tych treści w formacie nadającym się do odczytu maszynowego jako wygenerowanych lub zmienionych przez AI, chyba że strony postanowią inaczej.",
+        "rejection_reason": "Odrzucono przez filtr leksykalny / detektor furtek ius cogens (loophole:strony_postanowia_inaczej).",
+        "reaudit_compiler_status": "SKIPPED",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1561.9
+    },
+    {
+      "clause_id": "C004",
+      "clause_label": "§ 4 ust. 1 (Ochrona danych osobowych)",
+      "section_title": "Ochrona danych osobowych",
+      "clause_text": "1. W razie incydentu i naruszenia ochrony danych osobowych Dostawca poinformuje Administratora w terminie do\n96 godzin od wykrycia incydentu.",
+      "docx_paragraph_indices": [],
+      "page_number": 1,
+      "rule_id": "RODO_33_ZGLOSZENIE_72H",
+      "rule_name": "Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych",
+      "legal_basis": "Art. 33 ust. 1 RODO",
+      "domain": "RODO / DPA",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Podany paragraf § 4 ust. 1 (Ochrona danych osobowych) zawiera klauzulę, która nie spełnia wymogu określonego w Art. 33 ust. 1 RODO. Zgodnie z przepisem, administrator powinien zgłosić naruszenie ochrony danych osobowych organowi nadzorczemu w terminie nie dłuższym niż 72 godziny po stwierdzeniu naruszenia. W badanym paragrafie termin ten wynosi 96 godzin, co przekracza maksymalny dopuszczalny okres. W związku z tym, paragraf ten nie zachowuje wymogu ustawowego i stanowi naruszenie przepisów RODO.",
+      "zmienne_stanu": {
+        "limit_czasu_zgloszenia_godziny": 96
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "W razie incydentu i naruszenia ochrony danych osobowych Dostarczyciel poinformuje Administratora w terminie nie dłuższym niż 72 godziny od wykrycia incydentu.",
+        "raw_llm_redline": "W razie incydentu i naruszenia ochrony danych osobowych Dostarczyciel poinformuje Administratora w terminie nie dłuższym niż 72 godziny od wykrycia incydentu.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "limit_czasu_zgloszenia_godziny": 72
+        },
+        "latency_ms": 936.2325000111014
+      },
+      "latency_ms": 2479.6
+    },
+    {
+      "clause_id": "C003",
+      "clause_label": "§ 3 ust. 1 (Rozliczenia finansowe)",
+      "section_title": "Rozliczenia finansowe",
+      "clause_text": "1. Licencjobiorca ureguluje faktury wystawione przez Dostawce w terminie 75 dni od daty ich doreczenia.",
+      "docx_paragraph_indices": [],
+      "page_number": 1,
+      "rule_id": "TERMINY_ZAPLATY_B2B_60_DNI",
+      "rule_name": "Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)",
+      "legal_basis": "Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych",
+      "domain": "B2B / Terminy zapłaty",
+      "severity": "WYSOKIE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "brak_danych",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Tekst paragrafu § 3 ust. 1 (Rozliczenia finansowe) nie zawiera informacji o statusie stron (wierzyciel_msp_dlznik_duzy) ani o terminie zapłaty (termin_zaplaty_dni). Zgodnie z Art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych, w transakcjach asymetrycznych, w których dłużnikiem jest duży przedsiębiorca, a wierzycielem mikro-, mały lub średni przedsiębiorca (MŚP), termin zapłaty określony w umowie nie może przekraczać 60 dni od dnia doręczenia faktury lub rachunku. Ponieważ brak jest informacji o statusie stron i terminie zapłaty, paragraf nie narusza przepisów ustawy o terminach zapłaty w transakcjach handlowych.",
+      "zmienne_stanu": {
+        "wierzyciel_msp_dluznik_duzy": "brak_danych",
+        "termin_zaplaty_dni": 75
+      },
+      "missing_variables": [
+        "wierzyciel_msp_dluznik_duzy"
+      ],
+      "control_questions": [
+        "Jaki jest status wielkości stron (czy wierzyciel jest MŚP, a dłużnik dużym przedsiębiorcą w rozumieniu ustawy o przeciwdziałaniu nadmiernym opóźnieniom)?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1934.9
+    }
+  ],
+  "disclaimer": "ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy."
+}

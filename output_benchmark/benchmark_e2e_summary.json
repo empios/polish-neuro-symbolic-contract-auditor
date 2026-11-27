@@ -1,0 +1,48 @@
+{
+  "router_recall_pct": 100.0,
+  "e2e_3val_accuracy_pct": 90.9,
+  "neutral_no_false_violation_pct": 100.0,
+  "routed_hits": "22/22",
+  "status_exact": "20/22",
+  "neutral_clean": "6/6",
+  "redlines_verified_llm": 7,
+  "redlines_fallback_template": 9,
+  "per_document": [
+    {
+      "file": "01_umowa_wdrozeniowa_b2b_ai_saas.docx",
+      "expected_rules": 10,
+      "routed_hits": 10,
+      "status_exact": 9,
+      "wall_s": 40.07,
+      "redline_llm_ok": 4,
+      "redline_fallback": 3
+    },
+    {
+      "file": "02_umowa_licencyjna_genai_b2b.pdf",
+      "expected_rules": 4,
+      "routed_hits": 4,
+      "status_exact": 4,
+      "wall_s": 14.8,
+      "redline_llm_ok": 2,
+      "redline_fallback": 1
+    },
+    {
+      "file": "03_klauzule_uokik_i_edge_cases.txt",
+      "expected_rules": 4,
+      "routed_hits": 4,
+      "status_exact": 4,
+      "wall_s": 15.54,
+      "redline_llm_ok": 0,
+      "redline_fallback": 3
+    },
+    {
+      "file": "04_umowa_saas_uokik_cesja_it.docx",
+      "expected_rules": 4,
+      "routed_hits": 4,
+      "status_exact": 3,
+      "wall_s": 19.27,
+      "redline_llm_ok": 1,
+      "redline_fallback": 2
+    }
+  ]
+}

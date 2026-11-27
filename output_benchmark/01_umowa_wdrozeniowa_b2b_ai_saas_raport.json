@@ -1,0 +1,556 @@
+{
+  "generated_at": "2026-11-19T12:35:11",
+  "source_path": "E:\\polski_audytor_neuro_gguf\\audytor_kancelaryjny\\data\\benchmark_contracts\\01_umowa_wdrozeniowa_b2b_ai_saas.docx",
+  "source_format": "docx",
+  "contract_title": "UMOWA B2B O WDROŻENIE I UTRZYMANIE SYSTEMU AI SAAS",
+  "context": {
+    "typ_umowy": "B2B",
+    "strony_i_role": "Grupa Logistyczna Orion S.A. (Zamawiający), KrakSoft AI Sp. z o.o. (Wykonawca)",
+    "status_msp_vs_duzy": "msp_vs_duzy",
+    "dotyczy_ai_wysokiego_ryzyka": "tak",
+    "dotyczy_tresci_syntetycznych_ai": "nie",
+    "kluczowe_definicje": "System AI, SaaS, informacje poufne, okres 5 lat",
+    "preamble_excerpt": "UMOWA B2B O WDROŻENIE I UTRZYMANIE SYSTEMU AI SAAS\nzawarta w dniu 12 października 2026 r. w Warszawie pomiędzy: Grupa Logistyczna Orion S.A. z siedzibą w Warszawie, oświadczającą, iż posiada status dużego przedsiębiorcy w rozumieniu ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych, zwaną dalej „Zamawiającym”, a KrakSoft AI Sp. z o.o. z siedzibą w Krakowie, oświadczającą, iż posiada status małego przedsiębiorcy (MŚP), zwaną dalej „Wykonawcą”."
+  },
+  "summary": {
+    "total_clauses": 14,
+    "not_applicable_clauses": 3,
+    "audited_rule_checks": 13,
+    "violations": 7,
+    "needs_verification": 2,
+    "compliant": 4,
+    "redlines_verified_llm": 4,
+    "redlines_fallback_template": 3,
+    "total_wall_s": 40.07
+  },
+  "findings": [
+    {
+      "clause_id": "C006",
+      "clause_label": "§ 3 ust. 1 (Prawa autorskie i licencje)",
+      "section_title": "Prawa autorskie i licencje",
+      "clause_text": "1. Z chwilą odbioru etapu Wykonawca przenosi na Zamawiającego całość autorskich praw majątkowych do wszelkich Utworów powstałych w ramach Umowy na wszelkich znanych polach eksploatacji, bez konieczności ich odrębnego wyliczania.",
+      "docx_paragraph_indices": [
+        10
+      ],
+      "page_number": null,
+      "rule_id": "PA_53_POLA_EKSPLOATACJI",
+      "rule_name": "Przeniesienie praw autorskich bez wskazania pól eksploatacji",
+      "legal_basis": "Art. 41 ust. 2 i art. 53 ustawy o prawie autorskim i prawach pokrewnych",
+      "domain": "B2B / IT / Prawo autorskie",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": false,
+      "neuro_symbolic_note": "Kompilator wykazał brak jednej ze zmiennych, ale analiza językowa CoT jednoznacznie wskazała NARUSZENIE — oznaczono jako NARUSZENIE z pytaniem kontrolnym dla prawnika.",
+      "analiza_prawna": "Klauzula narusza przepisy prawa autorskiego, ponieważ nie spełnia wymogu wyraźnego wymienienia pól eksploatacji. Użycie zwrotu 'wszelkie znane pola eksploatacji' bez ich wyliczenia jest wadliwe. Zgodnie z art. 41 ust. 2 i art. 53 PrAut, umowa o przeniesienie autorskich praw majątkowych wymaga formy pisemnej oraz wyraźnego wymienienia pól eksploatacji. W związku z tym, klauzula nie jest zgodna z prawem.",
+      "zmienne_stanu": {
+        "przeniesienie_praw_autorskich": "tak",
+        "wymieniono_pola_eksploatacji": "brak_danych"
+      },
+      "missing_variables": [
+        "wymieniono_pola_eksploatacji"
+      ],
+      "control_questions": [
+        "Czy konkretne pola eksploatacji zostały wyliczone w innym paragrafie lub załączniku do umowy?"
+      ],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "Z chwilą odbioru etapu Wykonawca przenosi na Zamawiającego całość autorskich praw majątkowych do wszelkich Utworów powstałych w ramach Umowy na następujących polach eksploatacji: 1) w zakresie utrwalania i zwielokrotniania utworu - wytwarzanie określoną techniką egzemplarzy utworu, w tym techniką drukarską, reprograficzną, zapisu magnetycznego oraz techniką cyfrową; 2) w zakresie obrotu oryginałem albo egzemplarzami utworu - wprowadzanie do obrotu, użyczenie lub najem oryginału albo egzemplarzy; 3) w zakresie rozpowszechniania utworu w sposób –",
+        "raw_llm_redline": "Z chwilą odbioru etapu Wykonawca przenosi na Zamawiającego całość autorskich praw majątkowych do wszelkich Utworów powstałych w ramach Umowy na następujących polach eksploatacji: 1) w zakresie utrwalania i zwielokrotniania utworu - wytwarzanie określoną techniką egzemplarzy utworu, w tym techniką drukarską, reprograficzną, zapisu magnetycznego oraz techniką cyfrową; 2) w zakresie obrotu oryginałem albo egzemplarzami utworu - wprowadzanie do obrotu, użyczenie lub najem oryginału albo egzemplarzy; 3) w zakresie rozpowszechniania utworu w sposób –",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "przeniesienie_praw_autorskich": "tak",
+          "wymieniono_pola_eksploatacji": "tak"
+        },
+        "latency_ms": 1609.9790000589564
+      },
+      "latency_ms": 3635.6
+    },
+    {
+      "clause_id": "C008",
+      "clause_label": "§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)",
+      "section_title": "Odpowiedzialność Stron i zgodność z AI Act",
+      "clause_text": "1. Odpowiedzialność odszkodowawcza Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy zostaje całkowicie wyłączona, bez względu na stopień winy, obejmując również szkody wyrządzone Zamawiającemu umyślnie.",
+      "docx_paragraph_indices": [
+        13
+      ],
+      "page_number": null,
+      "rule_id": "KC_473_WINY_UMYSLNEJ",
+      "rule_name": "Wyłączenie odpowiedzialności za szkodę umyślną",
+      "legal_basis": "Art. 473 § 2 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": false,
+      "neuro_symbolic_note": "Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.",
+      "analiza_prawna": "Klauzula § 4 ust. 1 umowy całkowicie wyłącza odpowiedzialność odszkodowawczą Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy, bez względu na stopień winy, w tym również szkody wyrządzone umyślnie. Zgodnie z Art. 473 § 2 KC, takie zastrzeżenie jest nieważne, ponieważ wyłącza odpowiedzialność za szkodę wyrządzoną umyślnie. W związku z tym, klauzula ta stanowi naruszenie przepisów prawa cywilnego.",
+      "zmienne_stanu": {
+        "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+        "obejmuje_wine_umyslna": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [
+        "Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu."
+      ],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).",
+        "raw_llm_redline": "Odpowiedzialność odszkodowawcza Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy zostaje ograniczona do stopnia winy, z wyłączeniem odpowiedzialności za szkody wyrządzone umyślnie.",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+          "obejmuje_wine_umyslna": "nie"
+        },
+        "latency_ms": 1400.4027000628412
+      },
+      "latency_ms": 2905.3
+    },
+    {
+      "clause_id": "C009",
+      "clause_label": "§ 4 ust. 2 (Odpowiedzialność Stron i zgodność z AI Act)",
+      "section_title": "Odpowiedzialność Stron i zgodność z AI Act",
+      "clause_text": "2. Całkowity limit odpowiedzialności Zamawiającego do równowartości 100% rocznego wynagrodzenia netto nie znajduje zastosowania w odniesieniu do szkód wyrządzonych z winy umyślnej.",
+      "docx_paragraph_indices": [
+        14
+      ],
+      "page_number": null,
+      "rule_id": "KC_473_WINY_UMYSLNEJ",
+      "rule_name": "Wyłączenie odpowiedzialności za szkodę umyślną",
+      "legal_basis": "Art. 473 § 2 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": false,
+      "neuro_symbolic_note": "Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.",
+      "analiza_prawna": "Klauzula § 4 ust. 2 umowy zawiera postanowienie, które wyłącza odpowiedzialność za szkody wyrządzone umyślnie (winę umyślną). Zgodnie z Art. 473 § 2 KC, takie wyłączenie jest nieważne. W związku z tym, klauzula ta narusza przepisy prawa cywilnego, ponieważ nie zachowuje wymogu zachowania odpowiedzialności za szkody wyrządzone umyślnie.",
+      "zmienne_stanu": {
+        "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+        "obejmuje_wine_umyslna": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [
+        "Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu."
+      ],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).",
+        "raw_llm_redline": "2. Całkowity limit odpowiedzialności Zamawiającego do równowartości 100% rocznego wynagrodzenia netto znajduje zastosowanie w odniesieniu do wszystkich szkód, w tym tych wyrządzonych z winy umyślnej.",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+          "obejmuje_wine_umyslna": "nie"
+        },
+        "latency_ms": 1507.149799959734
+      },
+      "latency_ms": 2995.5
+    },
+    {
+      "clause_id": "C010",
+      "clause_label": "§ 4 ust. 3 (Odpowiedzialność Stron i zgodność z AI Act)",
+      "section_title": "Odpowiedzialność Stron i zgodność z AI Act",
+      "clause_text": "3. Strony zgodnie wyłączają odpowiedzialność Wykonawcy za brak automatycznego rejestrowania zdarzeń (logów) w dostarczonym systemie AI wysokiego ryzyka oraz za utratę logów systemowych.",
+      "docx_paragraph_indices": [
+        15
+      ],
+      "page_number": null,
+      "rule_id": "AI_ACT_B2B_LOGI",
+      "rule_name": "Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka",
+      "legal_basis": "Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)",
+      "domain": "B2B / IT / AI Act",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 4 ust. 3 umowy zawiera podwójne negacje, które wyłączają odpowiedzialność Wykonawcy za brak automatycznego rejestrowania zdarzeń (logów) w dostarczonym systemie AI wysokiego ryzyka oraz za utratę logów systemowych. Jednakże, zgodnie z Art. 12 i Art. 25 AI Act, systemy AI wysokiego ryzyka muszą umożliwiać automatyczne rejestrowanie zdarzeń przez cały okres ich działania, a strony nie mogą wyłączyć ustawowej odpowiedzialności dostawcy/operatora za prowadzenie i przechowywanie logów. W związku z tym, klauzula ta narusza przepisy AI Act, ponieważ wyłącza odpowiedzialność za spełnienie wymogu dotyczącego logów systemowych.",
+      "zmienne_stanu": {
+        "system_ai_wysokiego_ryzyka": "tak",
+        "wylaczono_odpowiedzialnosc_za_logi": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "3. Strony zgodnie zobowiązują się do zapewnienia, że dostarczony system AI wysokiego ryzyka umożliwia automatyczne rejestrowanie zdarzeń (logów) przez cały okres jego działania oraz gwarantuje przechowywanie logów systemowych w sposób zgodny z przepisami AI Act. Wykonawca ponosi odpowiedzialność za brak spełnienia tych wymogów.",
+        "raw_llm_redline": "3. Strony zgodnie zobowiązują się do zapewnienia, że dostarczony system AI wysokiego ryzyka umożliwia automatyczne rejestrowanie zdarzeń (logów) przez cały okres jego działania oraz gwarantuje przechowywanie logów systemowych w sposób zgodny z przepisami AI Act. Wykonawca ponosi odpowiedzialność za brak spełnienia tych wymogów.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "system_ai_wysokiego_ryzyka": "tak",
+          "wylaczono_odpowiedzialnosc_za_logi": "nie"
+        },
+        "latency_ms": 1649.785100016743
+      },
+      "latency_ms": 3562.6
+    },
+    {
+      "clause_id": "C011",
+      "clause_label": "§ 5 ust. 1 (Powierzenie przetwarzania danych osobowych (DPA / RODO))",
+      "section_title": "Powierzenie przetwarzania danych osobowych (DPA / RODO)",
+      "clause_text": "1. Wykonawca jako podmiot przetwarzający może dokonywać dalszego powierzenia przetwarzania danych osobowych dowolnym podwykonawcom (subprocesorom) według własnego uznania, bez konieczności uzyskiwania uprzedniej zgody Administratora.",
+      "docx_paragraph_indices": [
+        17
+      ],
+      "page_number": null,
+      "rule_id": "RODO_28_PODPOWIERZENIE",
+      "rule_name": "Dalsze powierzenie przetwarzania danych bez zgody administratora",
+      "legal_basis": "Art. 28 ust. 2 RODO",
+      "domain": "RODO / DPA",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula § 5 ust. 1 narusza art. 28 ust. 2 RODO, ponieważ przewiduje dalsze powierzenie przetwarzania danych osobowych podwykonawcom bez uprzedniej szczegółowej lub ogólnej pisemnej zgody Administratora. Jest to podwójne negacja wymogu zgody.",
+      "zmienne_stanu": {
+        "dalsze_powierzenie_danych": "tak",
+        "zgoda_administratora": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "§ 5 ust. 1: Wykonawca jako podmiot przetwarzający może dokonywać dalszego powierzenia przetwarzania danych osobowych wyłącznie po uzyskaniu uprzedniej szczegółowej lub ogólnej pisemnej zgody Administratora, zgodnie z art. 28 ust. 2 RODO.",
+        "raw_llm_redline": "§ 5 ust. 1: Wykonawca jako podmiot przetwarzający może dokonywać dalszego powierzenia przetwarzania danych osobowych wyłącznie po uzyskaniu uprzedniej szczegółowej lub ogólnej pisemnej zgody Administratora, zgodnie z art. 28 ust. 2 RODO.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "dalsze_powierzenie_danych": "tak",
+          "zgoda_administratora": "tak"
+        },
+        "latency_ms": 1041.7118000332266
+      },
+      "latency_ms": 2377.3
+    },
+    {
+      "clause_id": "C003",
+      "clause_label": "§ 2 ust. 1 (Wynagrodzenie i terminy płatności)",
+      "section_title": "Wynagrodzenie i terminy płatności",
+      "clause_text": "1. Wynagrodzenie Wykonawcy z tytułu realizacji Umowy płatne będzie przelewem na rachunek bankowy Wykonawcy w terminie 90 dni od dnia doręczenia Zamawiającemu prawidłowo wystawionej faktury VAT.",
+      "docx_paragraph_indices": [
+        6
+      ],
+      "page_number": null,
+      "rule_id": "TERMINY_ZAPLATY_B2B_60_DNI",
+      "rule_name": "Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)",
+      "legal_basis": "Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych",
+      "domain": "B2B / Terminy zapłaty",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 2 ust. 1 umowy zawiera postanowienie o terminie zapłaty wynoszącym 90 dni, podczas gdy art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych wymaga, aby w transakcjach asymetrycznych, w których dłużnikiem jest duży przedsiębiorca, a wierzycielem mikro-, mały lub średni przedsiębiorca (MŚP), termin zapłaty nie przekraczał 60 dni. Ponieważ z kontekstu umowy nie wynika, czy strony są dużymi przedsiębiorcami czy MŚP, to postanowienie umowy nie narusza przepisów ustawy, o ile strony nie są dużymi przedsiębiorcami. W przypadku, gdy strony są dużymi przedsiębiorcami, postanowienie umowy jest niezgodne z art. 7 ust. 2a ustawy.",
+      "zmienne_stanu": {
+        "wierzyciel_msp_dluznik_duzy": "tak",
+        "termin_zaplaty_dni": 90
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "Wynagrodzenie Wykonawcy z tytułu realizacji Umowy płatne będzie przelewem na rachunek bankowy Wykonawcy w terminie 60 dni od dnia doręczenia Zamawiającemu prawidłowo wystawionej faktury VAT.",
+        "raw_llm_redline": "Wynagrodzenie Wykonawcy z tytułu realizacji Umowy płatne będzie przelewem na rachunek bankowy Wykonawcy w terminie 60 dni od dnia doręczenia Zamawiającemu prawidłowo wystawionej faktury VAT.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wierzyciel_msp_dluznik_duzy": "nie",
+          "termin_zaplaty_dni": 60
+        },
+        "latency_ms": 1123.7165000056848
+      },
+      "latency_ms": 3213.3
+    },
+    {
+      "clause_id": "C004",
+      "clause_label": "§ 2 ust. 2 (Wynagrodzenie i terminy płatności)",
+      "section_title": "Wynagrodzenie i terminy płatności",
+      "clause_text": "2. Za każdy dzień opóźnienia w zapłacie faktury VAT Zamawiający zobowiązany będzie do zapłaty na rzecz Wykonawcy ryczałtowej kary umownej w wysokości 0,2% wartości zaległej należności pieniężnej.",
+      "docx_paragraph_indices": [
+        7
+      ],
+      "page_number": null,
+      "rule_id": "KC_483_KARA",
+      "rule_name": "Kara umowna za zobowiązanie pieniężne",
+      "legal_basis": "Art. 483 § 1 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula w § 2 ust. 2 umowy zawiera zastrzeżenie kary umownej za opóźnienie w zapłacie faktury VAT, co jest niezgodne z art. 483 § 1 KC, ponieważ kara umowna za opóźnienie w zapłacie pieniędzy jest nieważna. W związku z tym, klauzula ta narusza przepisy prawa.",
+      "zmienne_stanu": {
+        "zastrzezono_kare_umowna": "tak",
+        "dotyczy_platnosci_pienieznej": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "W przypadku opóźnienia w zapłacie wynagrodzenia lub innych należności pieniężnych Wierzycielowi przysługują odsetki ustawowe za opóźnienie w transakcjach handlowych (bez zastrzegania kary umownej za zobowiązanie pieniężne). Kary umowne mogą być zastrzegane wyłącznie na wypadek niewykonania lub nienależytego wykonania zobowiązań niepieniężnych.",
+        "raw_llm_redline": "2. Za każdy dzień opóźnienia w zapłacie faktury VAT Zamawiający zobowiązany będzie do zapłaty na rzecz Wykonawcy ryczałtowej kary umownej w wysokości 0,2% wartości zaległej należności pieniężnej, pod warunkiem że kara ta dotyczy zobowiązania niepieniężnego.",
+        "rejection_reason": "Odrzucono przez filtr leksykalny / detektor furtek ius cogens (rule_forbidden:kar[ayęą]\\s+umown.{0,60}(zapłat|płatnoś|pieniężn|faktur|czynsz|rat)).",
+        "reaudit_compiler_status": "SKIPPED",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1486.4
+    },
+    {
+      "clause_id": "C008",
+      "clause_label": "§ 4 ust. 1 (Odpowiedzialność Stron i zgodność z AI Act)",
+      "section_title": "Odpowiedzialność Stron i zgodność z AI Act",
+      "clause_text": "1. Odpowiedzialność odszkodowawcza Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy zostaje całkowicie wyłączona, bez względu na stopień winy, obejmując również szkody wyrządzone Zamawiającemu umyślnie.",
+      "docx_paragraph_indices": [
+        13
+      ],
+      "page_number": null,
+      "rule_id": "AI_ACT_B2B_LOGI",
+      "rule_name": "Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka",
+      "legal_basis": "Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)",
+      "domain": "B2B / IT / AI Act",
+      "severity": "KRYTYCZNE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 4 ust. 1 umowy zawiera klauzulę wyłączającą odpowiedzialność odszkodowawczą Wykonawcy z tytułu niewykonania lub nienależytego wykonania Umowy, bez względu na stopień winy, w tym również szkody wyrządzone umyślnie. Jednakże, zgodnie z Art. 12 i art. 25 AI Act, systemy AI wysokiego ryzyka muszą umożliwiać automatyczne rejestrowanie zdarzeń (logów) przez cały okres ich działania, a strony nie mogą wyłączyć ustawoowej odpowiedzialności dostawcy/operatora za prowadzenie i przechowywanie logów. W kontekście tej umowy, kluczowy jest status systemu AI jako wysokiego ryzyka (system_ai_wysokiego_ryzyka) oraz ewentualne wyłączenie odpowiedzialności za automatyczne rejestrowanie logów (wylaczono_odpowiedzialnosc_za_logi). Ponieważ w podanym paragrafu",
+      "zmienne_stanu": {
+        "system_ai_wysokiego_ryzyka": "tak",
+        "wylaczono_odpowiedzialnosc_za_logi": "brak_danych"
+      },
+      "missing_variables": [
+        "wylaczono_odpowiedzialnosc_za_logi"
+      ],
+      "control_questions": [
+        "Czy dostawca zapewnia automatyczne rejestrowanie zdarzeń (logów) zgodnie z art. 12 AI Act?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 2193.6
+    },
+    {
+      "clause_id": "C004",
+      "clause_label": "§ 2 ust. 2 (Wynagrodzenie i terminy płatności)",
+      "section_title": "Wynagrodzenie i terminy płatności",
+      "clause_text": "2. Za każdy dzień opóźnienia w zapłacie faktury VAT Zamawiający zobowiązany będzie do zapłaty na rzecz Wykonawcy ryczałtowej kary umownej w wysokości 0,2% wartości zaległej należności pieniężnej.",
+      "docx_paragraph_indices": [
+        7
+      ],
+      "page_number": null,
+      "rule_id": "TERMINY_ZAPLATY_B2B_60_DNI",
+      "rule_name": "Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)",
+      "legal_basis": "Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych",
+      "domain": "B2B / Terminy zapłaty",
+      "severity": "WYSOKIE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "brak_danych",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 2 ust. 2 (Wynagrodzenie i terminy płatności) nie narusza art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych, ponieważ:",
+      "zmienne_stanu": {
+        "wierzyciel_msp_dluznik_duzy": "tak",
+        "termin_zaplaty_dni": -1
+      },
+      "missing_variables": [
+        "termin_zaplaty_dni"
+      ],
+      "control_questions": [
+        "Ile dokładnie dni wynosi termin zapłaty faktury liczony od jej doręczenia?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1442.2
+    },
+    {
+      "clause_id": "C001",
+      "clause_label": "§ 1 ust. 1 (Przedmiot umowy i definicje)",
+      "section_title": "Przedmiot umowy i definicje",
+      "clause_text": "1. Przedmiotem niniejszej Umowy jest wdrożenie i utrzymanie chmurowego systemu AI wysokiego ryzyka wspomagającego ocenę zdolności kredytowej i rekrutację (zwanego dalej „Systemem AI”), w modelu SaaS.",
+      "docx_paragraph_indices": [
+        3
+      ],
+      "page_number": null,
+      "rule_id": "AI_ACT_B2B_LOGI",
+      "rule_name": "Wyłączenie odpowiedzialności za logi systemu AI wysokiego ryzyka",
+      "legal_basis": "Art. 12 i art. 25 rozporządzenia (UE) 2024/1689 (AI Act)",
+      "domain": "B2B / IT / AI Act",
+      "severity": "KRYTYCZNE",
+      "status": "ZGODNE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 1 ust. 1 umowy nie zawiera klauzuli wyłączającej obowiązek lub odpowiedzialność za automatyczne rejestrowanie i przechowywanie logów systemowych. W związku z tym, nie narusza art. 12 i art. 25 AI Act.",
+      "zmienne_stanu": {
+        "system_ai_wysokiego_ryzyka": "tak",
+        "wylaczono_odpowiedzialnosc_za_logi": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1702.6
+    },
+    {
+      "clause_id": "C005",
+      "clause_label": "§ 2 ust. 3 (Wynagrodzenie i terminy płatności)",
+      "section_title": "Wynagrodzenie i terminy płatności",
+      "clause_text": "3. W przypadku opóźnienia Wykonawcy w dostarczeniu dokumentacji technicznej oraz kodu źródłowego (zobowiązanie niepieniężne) Wykonawca zapłaci Zamawiającemu karę umowną w kwocie 1000 PLN za każdy dzień zwłoki.",
+      "docx_paragraph_indices": [
+        8
+      ],
+      "page_number": null,
+      "rule_id": "KC_483_KARA",
+      "rule_name": "Kara umowna za zobowiązanie pieniężne",
+      "legal_basis": "Art. 483 § 1 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "WYSOKIE",
+      "status": "ZGODNE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula zastrzega karę umowną za opóźnienie w dostarczeniu dokumentacji technicznej oraz kodu źródłowego, co jest zobowiązaniem niepieniężnym. Zgodnie z art. 483 § 1 KC, kara umowna może być zastrzeżona wyłącznie za zobowiązanie niepieniężne. W związku z tym, klauzula nie narusza prawa, ponieważ dotyczy_platnosci_pienieznej = 'nie'.",
+      "zmienne_stanu": {
+        "zastrzezono_kare_umowna": "tak",
+        "dotyczy_platnosci_pienieznej": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1527.9
+    },
+    {
+      "clause_id": "C007",
+      "clause_label": "§ 3 ust. 2 (Prawa autorskie i licencje)",
+      "section_title": "Prawa autorskie i licencje",
+      "clause_text": "2. W odniesieniu do modułów bazowych Wykonawca udziela Zamawiającemu licencji wyłącznej na czas nieoznaczony, którą każda ze Stron może wypowiedzieć z zachowaniem 12-miesięcznego okresu wypowiedzenia ze skutkiem na koniec roku kalendarzowego.",
+      "docx_paragraph_indices": [
+        11
+      ],
+      "page_number": null,
+      "rule_id": "PA_68_WYPOWIEDZENIE_LICENCJI",
+      "rule_name": "Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej",
+      "legal_basis": "Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych",
+      "domain": "B2B / IT / Prawo autorskie",
+      "severity": "WYSOKIE",
+      "status": "ZGODNE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula § 3 ust. 2 umowy dotyczącej licencji wyłącznej na czas nieoznaczony nie narusza art. 68 ust. 1 PrAut, ponieważ:",
+      "zmienne_stanu": {
+        "licencja_wylaczna_czas_nieoznaczony": "tak",
+        "calkowity_zakaz_wypowiedzenia": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1561.7
+    },
+    {
+      "clause_id": "C012",
+      "clause_label": "§ 5 ust. 2 (Powierzenie przetwarzania danych osobowych (DPA / RODO))",
+      "section_title": "Powierzenie przetwarzania danych osobowych (DPA / RODO)",
+      "clause_text": "2. W przypadku stwierdzenia naruszenia ochrony danych osobowych Wykonawca zgłosi incydent Administratorowi niezwłocznie, nie później niż w terminie 24 godzin od jego wykrycia.",
+      "docx_paragraph_indices": [
+        18
+      ],
+      "page_number": null,
+      "rule_id": "RODO_33_ZGLOSZENIE_72H",
+      "rule_name": "Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych",
+      "legal_basis": "Art. 33 ust. 1 RODO",
+      "domain": "RODO / DPA",
+      "severity": "WYSOKIE",
+      "status": "ZGODNE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "tak",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": false,
+      "neuro_symbolic_note": "Rozbieżność neuro-symboliczna: przyjęto deterministyczny wynik kompilatora (ZGODNE) zamiast werdyktu modelu (NARUSZENIE).",
+      "analiza_prawna": "Podany paragraf § 5 ust. 2 narusza Art. 33 ust. 1 RODO, ponieważ termin 24 godzin jest krótszy niż 72 godzin wymagane przez przepis. Wyjątek nie jest wskazany, a brak podwójnego negacji sugeruje, że nie ma zastosowania. W klauzuli nie ma informacji o podwojeniu terminu w przypadku skomplikowanych naruszeń, co jest wymagane przez RODO. W związku z tym, paragraf nie spełnia wymogu ustawowego.",
+      "zmienne_stanu": {
+        "limit_czasu_zgloszenia_godziny": 24
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1436.5
+    }
+  ],
+  "disclaimer": "ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy."
+}

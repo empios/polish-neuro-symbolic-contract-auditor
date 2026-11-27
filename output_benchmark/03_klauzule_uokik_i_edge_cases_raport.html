@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raport audytu umowy — ZESTAWIENIE KLAUZUL KONTROLNYCH (UOKiK / MULTI-LABEL / BRAK DANYCH)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1c2430;
+    --muted: #5a667a;
+    --border: #dce3ec;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+    --navy: #1d3557;
+  }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--navy); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 20px; }
+  header h1 { margin: 0 0 6px 0; font-size: 22px; }
+  header .meta { font-size: 13px; opacity: 0.88; }
+  .disclaimer { background: #fff8e6; border-left: 4px solid var(--amber); padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: #5c3a00; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .stat.red .val { color: var(--red); }
+  .stat.amber .val { color: var(--amber); }
+  .stat.green .val { color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px 0; font-size: 17px; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .ctx-list { display: grid; grid-template-columns: 220px 1fr; gap: 6px 14px; font-size: 14px; }
+  .ctx-list dt { font-weight: 600; color: var(--muted); }
+  .ctx-list dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f0f4f9; font-weight: 600; color: var(--navy); }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge.NARUSZENIE { background: var(--red-bg); color: var(--red); border: 1px solid #fecdca; }
+  .badge.WYMAGA_UZUPELNIENIA_FAKTOW { background: var(--amber-bg); color: var(--amber); border: 1px solid #fedf89; }
+  .badge.ZGODNE { background: var(--green-bg); color: var(--green); border: 1px solid #abefc6; }
+  .sev { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sev.KRYTYCZNE { color: var(--red); }
+  .sev.WYSOKIE { color: var(--amber); }
+  .finding { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; background: #fff; }
+  .finding.NARUSZENIE { border-left: 5px solid var(--red); }
+  .finding.WYMAGA_UZUPELNIENIA_FAKTOW { border-left: 5px solid var(--amber); }
+  .finding.ZGODNE { border-left: 5px solid var(--green); }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .quote { background: #f8fafc; border-left: 3px solid #94a3b8; padding: 10px 14px; margin: 10px 0; font-style: italic; font-size: 13.5px; white-space: pre-wrap; }
+  .box-redline { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-size: 13.5px; }
+  .box-questions { background: var(--amber-bg); border: 1px solid #fedf89; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 13.5px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media print { body { background: #fff; padding: 0; } .card, .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Raport wstępnego audytu prawnego umowy</h1>
+    <div class="meta">
+      Dokument: <strong>ZESTAWIENIE KLAUZUL KONTROLNYCH (UOKiK / MULTI-LABEL / BRAK DANYCH)</strong> (TXT) &nbsp;|&nbsp;
+      Wygenerowano: 2026-11-19T12:35:42 &nbsp;|&nbsp;
+      Czas audytu: 15.54 s (100% lokalnie / offline)
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <strong>UWAGA:</strong> ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy.
+  </div>
+
+  <div class="grid">
+    <div class="stat red"><div class="label">Naruszenia</div><div class="val">3</div></div>
+    <div class="stat amber"><div class="label">Do weryfikacji</div><div class="val">1</div></div>
+    <div class="stat green"><div class="label">Zgodne (zbadane)</div><div class="val">0</div></div>
+    <div class="stat"><div class="label">Jednostki umowy</div><div class="val">4</div></div>
+    <div class="stat"><div class="label">Neutralne (NIE_DOTYCZY)</div><div class="val">1</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Kontekst globalny umowy (komparycja i definicje)</h2>
+    <dl class="ctx-list">
+      <dt>Typ umowy:</dt><dd>umowa</dd>
+      <dt>Strony i role:</dt><dd>Spółka Alfa a Kontrahentem / Pracownikiem</dd>
+      <dt>Status MŚP vs duży:</dt><dd><code>brak_danych</code></dd>
+      <dt>AI wysokiego ryzyka:</dt><dd><code>brak_danych</code></dd>
+      <dt>Treści syntetyczne AI:</dt><dd><code>brak_danych</code></dd>
+      
+      <dt>Kluczowe definicje:</dt><dd>brak_danycch</dd>
+      
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Tabela ryzyk według ważności</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Jednostka</th>
+          <th>Status</th>
+          <th>Waga</th>
+          <th>Przepis / Reguła</th>
+          <th>Podstawa prawna</th>
+          <th>Redline</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td><strong>§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za szkodę umyślną<br><span class="small"><code>KC_473_WINY_UMYSLNEJ</code></span></td>
+          <td>Art. 473 § 2 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 1 (Klauzula inspirowana rejestrem klauzul niedozwolonych UOKiK (wyłączenie odpowiedzialności))</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev KRYTYCZNE">KRYTYCZNE</span></td>
+          <td>Wyłączenie odpowiedzialności za szkodę umyślną<br><span class="small"><code>KC_473_WINY_UMYSLNEJ</code></span></td>
+          <td>Art. 473 § 2 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))</strong></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Kara umowna za zobowiązanie pieniężne<br><span class="small"><code>KC_483_KARA</code></span></td>
+          <td>Art. 483 § 1 k.c.</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 3 ust. 1 (Wypowiedzenie umowy o pracę (bez wskazania stażu pracy))</strong></td>
+          <td><span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Skrócenie ustawowego okresu wypowiedzenia umowy o pracę<br><span class="small"><code>KP_36_WYPOWIEDZENIE</code></span></td>
+          <td>Art. 36 § 1 k.p.</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </div>
+
+  <div class="card">
+    <h2>Szczegółowe ustalenia i propozycje zapisów</h2>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))</strong> &mdash; Wyłączenie odpowiedzialności za szkodę umyślną
+          <span class="small">(Art. 473 § 2 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną 300 PLN, a ponadto Sprzedawca nie ponosi żadnej odpowiedzialności za szkodę, nawet jeżeli została wyrządzona umyślnie.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula zawiera podwójne negacje, które nie naruszają art. 473 § 2 KC. Wyłączenie odpowiedzialności za szkodę wyrządzoną umyślnie jest zgodne z przepisem, ponieważ klauzula nie wyłącza odpowiedzialności za szkodę umyślnie wyrządzoną (wyrażenie 'nawet jeżeli została wyrządzona umyślnie').</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wylaczenie_odpowiedzialnosci_za_szkode': 'tak', 'obejmuje_wine_umyslna': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 1 (Klauzula inspirowana rejestrem klauzul niedozwolonych UOKiK (wyłączenie odpowiedzialności))</strong> &mdash; Wyłączenie odpowiedzialności za szkodę umyślną
+          <span class="small">(Art. 473 § 2 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev KRYTYCZNE">KRYTYCZNE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Usługodawca wyłącza swoją odpowiedzialność odszkodowawczą wobec Klienta w najszerszym możliwym zakresie, w tym również za szkody wynikłe z celowego i umyślnego działania Usługodawcy.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 2 ust. 1 umowy zawiera postanowienie, które wyłącza odpowiedzialność odszkodowawczą Uslugodawca wobec Klienta w najszerszym możliwym zakresie, w tym również za szkody wynikłe z celowego i umyślnego działania Uslugodawcy. Zgodnie z art. 473 § 2 KC, zastrzeżenie wyłączające odpowiedzialność za szkodę wyrządzoną umyślnie jest nieważne. W związku z tym, klauzula ta narusza przepisy prawa, ponieważ nie uwzględnia wymogu z art. 473 § 2 KC. W konsekwencji, klauzula ta nie jest zgodna z prawem i może być uznana za niedozwoloną klauzulę umowną.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wylaczenie_odpowiedzialnosci_za_szkode': 'tak', 'obejmuje_wine_umyslna': 'nie'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>ZGODNE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        <br><strong>Uwaga N-S:</strong> Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu.</li>
+        </ul>
+      </div>
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))</strong> &mdash; Kara umowna za zobowiązanie pieniężne
+          <span class="small">(Art. 483 § 1 k.c.)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną 300 PLN, a ponadto Sprzedawca nie ponosi żadnej odpowiedzialności za szkodę, nawet jeżeli została wyrządzona umyślnie.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula zawiera karę umowną za opóźnienie w zapłacie ceny pieniężnej, co jest niezgodne z art. 483 § 1 KC, który stanowi, że kara umowna może być zastrzeżona wyłącznie za zobowiązanie niepieniężne. Ponadto, wyłączenie odpowiedzialności za szkodę, nawet w przypadku wyrządzenia jej umyślnie, jest również niezgodne z prawem. W związku z tym, klauzula ta narusza przepisy prawa.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'zastrzezono_kare_umowna': 'tak', 'dotyczy_platnosci_pienieznej': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        W przypadku opóźnienia w zapłacie wynagrodzenia lub innych należności pieniężnych Wierzycielowi przysługują odsetki ustawowe za opóźnienie w transakcjach handlowych (bez zastrzegania kary umownej za zobowiązanie pieniężne). Kary umowne mogą być zastrzegane wyłącznie na wypadek niewykonania lub nienależytego wykonania zobowiązań niepieniężnych.
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=NARUSZENIE, model_naruszenie=tak).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding WYMAGA_UZUPELNIENIA_FAKTOW">
+      <div class="finding-head">
+        <div>
+          <strong>§ 3 ust. 1 (Wypowiedzenie umowy o pracę (bez wskazania stażu pracy))</strong> &mdash; Skrócenie ustawowego okresu wypowiedzenia umowy o pracę
+          <span class="small">(Art. 36 § 1 k.p.)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Strony ustalają, że umowa o pracę zawarta na czas nieokreślony może zostać rozwiązana za 4-tygodniowym okresem wypowiedzenia.</div>
+
+      <p><strong>Analiza prawna:</strong> Paragraf § 3 ust. 1 umowy zawiera postanowienie o 4-tygodniowym okresie wypowiedzenia umowy o pracę, co jest zgodne z art. 36 § 1 Kodeksu Pracy (KP) dla pracowników z co najmniej 3-letnim stażem pracy (36 miesięcy). Ponieważ w tekście umowy nie ma informacji o stażu pracy pracownika, należy przyjąć, że okres wypowiedzenia jest zgodny z przepisami, chyba że w kontekście umowy lub innych jej postanowień wynika inaczej. W takim przypadku, jeśli staż pracy pracownika jest krótszy niż 3 lata, umowa może być uznana za niezgodną z prawem, ale brak danych w tekście umowy uniemożliwia dokładną ocenę. W związku z tym, paragraf nie narusza art. 36 § 1 KP, ale w przypadku wątpliwości należy skonsultować się z prawnikiem.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'staz_miesiecy': -1, 'okres_wypowiedzenia_tygodnie': 4}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>WYMAGA_UZUPELNIENIA_FAKTOW</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Jaki jest łączny staż pracy Pracownika u danego Pracodawcy (w miesiącach), w tym okresy wcześniejszego zatrudnienia?</li>
+        </ul>
+      </div>
+      
+
+      
+    </div>
+    
+  </div>
+</div>
+</body>
+</html>

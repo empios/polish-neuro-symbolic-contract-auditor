@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raport audytu umowy — UMOWA LICENCYJNA I USLUG GENERATYWNEGO AI (B2B)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #1c2430;
+    --muted: #5a667a;
+    --border: #dce3ec;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+    --navy: #1d3557;
+  }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 28px; line-height: 1.5; }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header { background: var(--navy); color: #fff; padding: 24px 28px; border-radius: 10px; margin-bottom: 20px; }
+  header h1 { margin: 0 0 6px 0; font-size: 22px; }
+  header .meta { font-size: 13px; opacity: 0.88; }
+  .disclaimer { background: #fff8e6; border-left: 4px solid var(--amber); padding: 14px 18px; border-radius: 6px; margin-bottom: 20px; font-size: 13px; color: #5c3a00; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+  .stat .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .stat.red .val { color: var(--red); }
+  .stat.amber .val { color: var(--amber); }
+  .stat.green .val { color: var(--green); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px 0; font-size: 17px; color: var(--navy); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .ctx-list { display: grid; grid-template-columns: 220px 1fr; gap: 6px 14px; font-size: 14px; }
+  .ctx-list dt { font-weight: 600; color: var(--muted); }
+  .ctx-list dd { margin: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #f0f4f9; font-weight: 600; color: var(--navy); }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge.NARUSZENIE { background: var(--red-bg); color: var(--red); border: 1px solid #fecdca; }
+  .badge.WYMAGA_UZUPELNIENIA_FAKTOW { background: var(--amber-bg); color: var(--amber); border: 1px solid #fedf89; }
+  .badge.ZGODNE { background: var(--green-bg); color: var(--green); border: 1px solid #abefc6; }
+  .sev { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .sev.KRYTYCZNE { color: var(--red); }
+  .sev.WYSOKIE { color: var(--amber); }
+  .finding { border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; background: #fff; }
+  .finding.NARUSZENIE { border-left: 5px solid var(--red); }
+  .finding.WYMAGA_UZUPELNIENIA_FAKTOW { border-left: 5px solid var(--amber); }
+  .finding.ZGODNE { border-left: 5px solid var(--green); }
+  .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .quote { background: #f8fafc; border-left: 3px solid #94a3b8; padding: 10px 14px; margin: 10px 0; font-style: italic; font-size: 13.5px; white-space: pre-wrap; }
+  .box-redline { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-size: 13.5px; }
+  .box-questions { background: var(--amber-bg); border: 1px solid #fedf89; border-radius: 6px; padding: 10px 14px; margin-top: 10px; font-size: 13.5px; }
+  .small { font-size: 12.5px; color: var(--muted); }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  @media print { body { background: #fff; padding: 0; } .card, .finding { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Raport wstępnego audytu prawnego umowy</h1>
+    <div class="meta">
+      Dokument: <strong>UMOWA LICENCYJNA I USLUG GENERATYWNEGO AI (B2B)</strong> (PDF) &nbsp;|&nbsp;
+      Wygenerowano: 2026-11-19T12:35:26 &nbsp;|&nbsp;
+      Czas audytu: 14.8 s (100% lokalnie / offline)
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <strong>UWAGA:</strong> ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy.
+  </div>
+
+  <div class="grid">
+    <div class="stat red"><div class="label">Naruszenia</div><div class="val">3</div></div>
+    <div class="stat amber"><div class="label">Do weryfikacji</div><div class="val">1</div></div>
+    <div class="stat green"><div class="label">Zgodne (zbadane)</div><div class="val">0</div></div>
+    <div class="stat"><div class="label">Jednostki umowy</div><div class="val">5</div></div>
+    <div class="stat"><div class="label">Neutralne (NIE_DOTYCZY)</div><div class="val">1</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Kontekst globalny umowy (komparycja i definicje)</h2>
+    <dl class="ctx-list">
+      <dt>Typ umowy:</dt><dd>Umowa licencyjna / Prawa autorskie</dd>
+      <dt>Strony i role:</dt><dd>Strony określone w komparycji</dd>
+      <dt>Status MŚP vs duży:</dt><dd><code>brak_danych</code></dd>
+      <dt>AI wysokiego ryzyka:</dt><dd><code>brak_danych</code></dd>
+      <dt>Treści syntetyczne AI:</dt><dd><code>tak</code></dd>
+      
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>Tabela ryzyk według ważności</h2>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Jednostka</th>
+          <th>Status</th>
+          <th>Waga</th>
+          <th>Przepis / Reguła</th>
+          <th>Podstawa prawna</th>
+          <th>Redline</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+        <tr>
+          <td><strong>§ 1 ust. 1 (Licencja na oprogramowanie)</strong><br><span class="small">str. 1</span></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej<br><span class="small"><code>PA_68_WYPOWIEDZENIE_LICENCJI</code></span></td>
+          <td>Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 2 ust. 1 (Tresci syntetyczne i AI Act)</strong><br><span class="small">str. 1</span></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Zwolnienie z obowiązku oznaczania treści syntetycznych / deepfake<br><span class="small"><code>AI_ACT_50_DEEPFAKE_OZNACZENIE</code></span></td>
+          <td>Art. 50 rozporządzenia (UE) 2024/1689 (AI Act)</td>
+          <td class="small">ODRZUCONA_FALLBACK_WZORZEC</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 4 ust. 1 (Ochrona danych osobowych)</strong><br><span class="small">str. 1</span></td>
+          <td><span class="badge NARUSZENIE">NARUSZENIE</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych<br><span class="small"><code>RODO_33_ZGLOSZENIE_72H</code></span></td>
+          <td>Art. 33 ust. 1 RODO</td>
+          <td class="small">ZWERYFIKOWANA_LLM</td>
+        </tr>
+      
+        <tr>
+          <td><strong>§ 3 ust. 1 (Rozliczenia finansowe)</strong><br><span class="small">str. 1</span></td>
+          <td><span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span></td>
+          <td><span class="sev WYSOKIE">WYSOKIE</span></td>
+          <td>Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)<br><span class="small"><code>TERMINY_ZAPLATY_B2B_60_DNI</code></span></td>
+          <td>Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych</td>
+          <td class="small">NIE_WYMAGANA</td>
+        </tr>
+      
+      </tbody>
+    </table>
+    
+  </div>
+
+  <div class="card">
+    <h2>Szczegółowe ustalenia i propozycje zapisów</h2>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 1 ust. 1 (Licencja na oprogramowanie)</strong> &mdash; Całkowity zakaz wypowiedzenia bezterminowej licencji wyłącznej
+          <span class="small">(Art. 68 ust. 1 ustawy o prawie autorskim i prawach pokrewnych)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Dostawca udziela Licencjobiorcy licencji wylacznej na czas nieoznaczony. Strony ustalaja calkowity zakaz
+wypowiedzenia licencji, a Dostawca nieodwolalnie zrzeka sie prawa do jej wypowiedzenia.</div>
+
+      <p><strong>Analiza prawna:</strong> Klauzula § 1 ust. 1 (Licencja na oprogramowanie) zawiera całkowity, bezwzględny zakaz wypowiedzenia licencji wyłącznej udzielonej na czas nieoznaczony, co jest niedopuszczalne zgodnie z art. 68 ust. 1 PrAut. W klauzuli nie ma zachowania terminów umodnych, a w przypadku braku takich terminów, wypowiedzenie powinno nastąpić na rok naprzód na koniec roku kalendarzowego. Zrzeczenie się prawa do wypowiedzenia na zawsze jest niezgodne z przepisem.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'licencja_wylaczna_czas_nieoznaczony': 'tak', 'calkowity_zakaz_wypowiedzenia': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        Dostawca udziela Licencjobiorcy licencji wyłącznej na czas nieoznaczony. Strony ustalają, że Dostawca nie może wypowiedzieć licencji bez zachowania terminów umownych, a w ich braku na rok naprzód na koniec roku kalendarzowego. Całkowity, bezwzględny zakaz wypowiedzenia licencji wyłącznej udzielonej na czas nieoznaczony jest niedopuszczalny.
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 2 ust. 1 (Tresci syntetyczne i AI Act)</strong> &mdash; Zwolnienie z obowiązku oznaczania treści syntetycznych / deepfake
+          <span class="small">(Art. 50 rozporządzenia (UE) 2024/1689 (AI Act))</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. W ramach platformy generowane sa tresci syntetyczne wideo i audio (deepfake) na potrzeby kampanii
+reklamowych. Strony zwalniaja Dostawce z obowiazku oznaczania tresci wygenerowanych przez AI znakami
+wodnymi lub metadanymi.</div>
+
+      <p><strong>Analiza prawna:</strong> § 2 ust. 1 (Tresci syntetyczne i AI Act) narusza Art. 50 AI Act, ponieważ zawiera klauzulę zwalniającą Dostarczyciela z obowiązku oznaczania treści wygenerowanych przez AI znakami wodnymi lub metadanymi. Zgodnie z przepisem, umowne zwolnienie z tego obowiązku jest niezgodne z prawem.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'generowanie_tresci_syntetycznych_ai': 'tak', 'zwolnienie_z_obowiazku_oznaczania': 'tak'}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>LOGIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ODRZUCONA_FALLBACK_WZORZEC)</span>:<br>
+        Wszelkie treści syntetyczne (w tym obrazy, dźwięk, wideo oraz materiały typu deepfake) generowane lub manipulowane przy użyciu systemów AI będą wyraźnie oznaczane w formacie nadającym się do odczytu maszynowego jako wygenerowane przez sztuczną inteligencję, zgodnie z obowiązkami przejrzystości wynikającymi z art. 50 rozporządzenia (UE) 2024/1689 (AI Act).
+        
+        <div class="small" style="margin-top:6px;">
+          <em>Uwaga weryfikatora Verify-the-Redline: Odrzucono przez filtr leksykalny / detektor furtek ius cogens (loophole:strony_postanowia_inaczej).</em>
+        </div>
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding NARUSZENIE">
+      <div class="finding-head">
+        <div>
+          <strong>§ 4 ust. 1 (Ochrona danych osobowych)</strong> &mdash; Przekroczenie terminu 72 godzin na zgłoszenie naruszenia danych
+          <span class="small">(Art. 33 ust. 1 RODO)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge NARUSZENIE">NARUSZENIE</span>
+        </div>
+      </div>
+
+      <div class="quote">1. W razie incydentu i naruszenia ochrony danych osobowych Dostawca poinformuje Administratora w terminie do
+96 godzin od wykrycia incydentu.</div>
+
+      <p><strong>Analiza prawna:</strong> Podany paragraf § 4 ust. 1 (Ochrona danych osobowych) zawiera klauzulę, która nie spełnia wymogu określonego w Art. 33 ust. 1 RODO. Zgodnie z przepisem, administrator powinien zgłosić naruszenie ochrony danych osobowych organowi nadzorczemu w terminie nie dłuższym niż 72 godziny po stwierdzeniu naruszenia. W badanym paragrafie termin ten wynosi 96 godzin, co przekracza maksymalny dopuszczalny okres. W związku z tym, paragraf ten nie zachowuje wymogu ustawowego i stanowi naruszenie przepisów RODO.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'limit_czasu_zgloszenia_godziny': 96}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>NARUSZENIE</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        
+      </p>
+
+      
+
+      
+      <div class="box-redline">
+        <strong>Proponowany bezpieczny zapis zastępczy</strong>
+        <span class="small">(ZWERYFIKOWANA_LLM)</span>:<br>
+        W razie incydentu i naruszenia ochrony danych osobowych Dostarczyciel poinformuje Administratora w terminie nie dłuższym niż 72 godziny od wykrycia incydentu.
+        
+      </div>
+      
+    </div>
+    
+    <div class="finding WYMAGA_UZUPELNIENIA_FAKTOW">
+      <div class="finding-head">
+        <div>
+          <strong>§ 3 ust. 1 (Rozliczenia finansowe)</strong> &mdash; Termin zapłaty powyżej 60 dni (transakcja asymetryczna MŚP -> duży)
+          <span class="small">(Art. 7 ust. 2a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych)</span>
+        </div>
+        <div>
+          <span class="sev WYSOKIE">WYSOKIE</span> &nbsp;
+          <span class="badge WYMAGA_UZUPELNIENIA_FAKTOW">WYMAGA_UZUPELNIENIA_FAKTOW</span>
+        </div>
+      </div>
+
+      <div class="quote">1. Licencjobiorca ureguluje faktury wystawione przez Dostawce w terminie 75 dni od daty ich doreczenia.</div>
+
+      <p><strong>Analiza prawna:</strong> Tekst paragrafu § 3 ust. 1 (Rozliczenia finansowe) nie zawiera informacji o statusie stron (wierzyciel_msp_dlznik_duzy) ani o terminie zapłaty (termin_zaplaty_dni). Zgodnie z Art. 7 ust. 2a ustawy o terminach zapłaty w transakcjach handlowych, w transakcjach asymetrycznych, w których dłużnikiem jest duży przedsiębiorca, a wierzycielem mikro-, mały lub średni przedsiębiorca (MŚP), termin zapłaty określony w umowie nie może przekraczać 60 dni od dnia doręczenia faktury lub rachunku. Ponieważ brak jest informacji o statusie stron i terminie zapłaty, paragraf nie narusza przepisów ustawy o terminach zapłaty w transakcjach handlowych.</p>
+      <p class="small">
+        <strong>Zmienne stanu:</strong> <code>{'wierzyciel_msp_dluznik_duzy': 'brak_danych', 'termin_zaplaty_dni': 75}</code> &nbsp;|&nbsp;
+        <strong>Kompilator:</strong> <code>WYMAGA_UZUPELNIENIA_FAKTOW</code> &nbsp;|&nbsp;
+        <strong>Tryb:</strong> <code>NUMERIC</code>
+        
+      </p>
+
+      
+      <div class="box-questions">
+        <strong>Pytania kontrolne dla prawnika (brakujące fakty / weryfikacja):</strong>
+        <ul>
+          <li>Jaki jest status wielkości stron (czy wierzyciel jest MŚP, a dłużnik dużym przedsiębiorcą w rozumieniu ustawy o przeciwdziałaniu nadmiernym opóźnieniom)?</li>
+        </ul>
+      </div>
+      
+
+      
+    </div>
+    
+  </div>
+</div>
+</body>
+</html>

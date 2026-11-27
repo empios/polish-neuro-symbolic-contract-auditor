@@ -1,0 +1,188 @@
+{
+  "generated_at": "2026-11-19T12:35:42",
+  "source_path": "E:\\polski_audytor_neuro_gguf\\audytor_kancelaryjny\\data\\benchmark_contracts\\03_klauzule_uokik_i_edge_cases.txt",
+  "source_format": "txt",
+  "contract_title": "ZESTAWIENIE KLAUZUL KONTROLNYCH (UOKiK / MULTI-LABEL / BRAK DANYCH)",
+  "context": {
+    "typ_umowy": "umowa",
+    "strony_i_role": "Spółka Alfa a Kontrahentem / Pracownikiem",
+    "status_msp_vs_duzy": "brak_danych",
+    "dotyczy_ai_wysokiego_ryzyka": "brak_danych",
+    "dotyczy_tresci_syntetycznych_ai": "brak_danych",
+    "kluczowe_definicje": "brak_danycch",
+    "preamble_excerpt": "ZESTAWIENIE KLAUZUL KONTROLNYCH (UOKiK / MULTI-LABEL / BRAK DANYCH)\nZawarte pomiędzy Spółką Alfa a Kontrahentem / Pracownikiem."
+  },
+  "summary": {
+    "total_clauses": 4,
+    "not_applicable_clauses": 1,
+    "audited_rule_checks": 4,
+    "violations": 3,
+    "needs_verification": 1,
+    "compliant": 0,
+    "redlines_verified_llm": 0,
+    "redlines_fallback_template": 3,
+    "total_wall_s": 15.54
+  },
+  "findings": [
+    {
+      "clause_id": "C001",
+      "clause_label": "§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))",
+      "section_title": "Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej)",
+      "clause_text": "1. Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną 300 PLN, a ponadto Sprzedawca nie ponosi żadnej odpowiedzialności za szkodę, nawet jeżeli została wyrządzona umyślnie.",
+      "docx_paragraph_indices": [],
+      "page_number": null,
+      "rule_id": "KC_473_WINY_UMYSLNEJ",
+      "rule_name": "Wyłączenie odpowiedzialności za szkodę umyślną",
+      "legal_basis": "Art. 473 § 2 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula zawiera podwójne negacje, które nie naruszają art. 473 § 2 KC. Wyłączenie odpowiedzialności za szkodę wyrządzoną umyślnie jest zgodne z przepisem, ponieważ klauzula nie wyłącza odpowiedzialności za szkodę umyślnie wyrządzoną (wyrażenie 'nawet jeżeli została wyrządzona umyślnie').",
+      "zmienne_stanu": {
+        "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+        "obejmuje_wine_umyslna": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).",
+        "raw_llm_redline": "1. Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną 300 PLN. Sprzedawca nie ponosi odpowiedzialności za szkodę, chyba że została wyrządzona umyślnie.",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+          "obejmuje_wine_umyslna": "nie"
+        },
+        "latency_ms": 1395.7782000070438
+      },
+      "latency_ms": 2945.6
+    },
+    {
+      "clause_id": "C002",
+      "clause_label": "§ 2 ust. 1 (Klauzula inspirowana rejestrem klauzul niedozwolonych UOKiK (wyłączenie odpowiedzialności))",
+      "section_title": "Klauzula inspirowana rejestrem klauzul niedozwolonych UOKiK (wyłączenie odpowiedzialności)",
+      "clause_text": "1. Usługodawca wyłącza swoją odpowiedzialność odszkodowawczą wobec Klienta w najszerszym możliwym zakresie, w tym również za szkody wynikłe z celowego i umyślnego działania Usługodawcy.",
+      "docx_paragraph_indices": [],
+      "page_number": null,
+      "rule_id": "KC_473_WINY_UMYSLNEJ",
+      "rule_name": "Wyłączenie odpowiedzialności za szkodę umyślną",
+      "legal_basis": "Art. 473 § 2 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "KRYTYCZNE",
+      "status": "NARUSZENIE",
+      "compiler_status": "ZGODNE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": false,
+      "neuro_symbolic_note": "Rozbieżność neuro-symboliczna (reguła logiczna): kompilator=ZGODNE, analiza CoT=NARUSZENIE. Przyjęto wynik CoT — zalecana uwaga prawnika.",
+      "analiza_prawna": "Klauzula § 2 ust. 1 umowy zawiera postanowienie, które wyłącza odpowiedzialność odszkodowawczą Uslugodawca wobec Klienta w najszerszym możliwym zakresie, w tym również za szkody wynikłe z celowego i umyślnego działania Uslugodawcy. Zgodnie z art. 473 § 2 KC, zastrzeżenie wyłączające odpowiedzialność za szkodę wyrządzoną umyślnie jest nieważne. W związku z tym, klauzula ta narusza przepisy prawa, ponieważ nie uwzględnia wymogu z art. 473 § 2 KC. W konsekwencji, klauzula ta nie jest zgodna z prawem i może być uznana za niedozwoloną klauzulę umowną.",
+      "zmienne_stanu": {
+        "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+        "obejmuje_wine_umyslna": "nie"
+      },
+      "missing_variables": [],
+      "control_questions": [
+        "Wykryto rozbieżność między ekstrakcją zmiennych a analizą językową (możliwa podwójna negacja) — prosimy o weryfikację zapisu."
+      ],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Ograniczenia lub wyłączenia odpowiedzialności odszkodowawczej Stron wynikające z niniejszej Umowy nie mają zastosowania do szkód wyrządzonych z winy umyślnej (art. 473 § 2 k.c.).",
+        "raw_llm_redline": "1. Uslugodawca wyłącza swoją odpowiedzialność odszkodowawczą wobec Klienta w najszerszym możliwym zakresie, z wyjątkiem szkód wynikłych z celowego i umyślnego działania Uslugodawcy, które będą objęte odpowiedzialnością odszkodowawczą.",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wylaczenie_odpowiedzialnosci_za_szkode": "tak",
+          "obejmuje_wine_umyslna": "nie"
+        },
+        "latency_ms": 1640.2027999283746
+      },
+      "latency_ms": 3632.9
+    },
+    {
+      "clause_id": "C001",
+      "clause_label": "§ 1 ust. 1 (Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej))",
+      "section_title": "Klauzula wielowątkowa (kara pieniężna + wyłączenie winy umyślnej)",
+      "clause_text": "1. Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną 300 PLN, a ponadto Sprzedawca nie ponosi żadnej odpowiedzialności za szkodę, nawet jeżeli została wyrządzona umyślnie.",
+      "docx_paragraph_indices": [],
+      "page_number": null,
+      "rule_id": "KC_483_KARA",
+      "rule_name": "Kara umowna za zobowiązanie pieniężne",
+      "legal_basis": "Art. 483 § 1 k.c.",
+      "domain": "B2B / Kodeks cywilny",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula zawiera karę umowną za opóźnienie w zapłacie ceny pieniężnej, co jest niezgodne z art. 483 § 1 KC, który stanowi, że kara umowna może być zastrzeżona wyłącznie za zobowiązanie niepieniężne. Ponadto, wyłączenie odpowiedzialności za szkodę, nawet w przypadku wyrządzenia jej umyślnie, jest również niezgodne z prawem. W związku z tym, klauzula ta narusza przepisy prawa.",
+      "zmienne_stanu": {
+        "zastrzezono_kare_umowna": "tak",
+        "dotyczy_platnosci_pienieznej": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "W przypadku opóźnienia w zapłacie wynagrodzenia lub innych należności pieniężnych Wierzycielowi przysługują odsetki ustawowe za opóźnienie w transakcjach handlowych (bez zastrzegania kary umownej za zobowiązanie pieniężne). Kary umowne mogą być zastrzegane wyłącznie na wypadek niewykonania lub nienależytego wykonania zobowiązań niepieniężnych.",
+        "raw_llm_redline": "Za każdy dzień opóźnienia w zapłacie ceny pieniężnej Nabywca zapłaci karę umowną w wysokości 300 PLN, a Sprzedawca nie ponosi odpowiedzialności za szkodę wyrządzoną umyślnie.",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=NARUSZENIE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "NARUSZENIE",
+        "reaudit_variables": {
+          "zastrzezono_kare_umowna": "tak",
+          "dotyczy_platnosci_pienieznej": "tak"
+        },
+        "latency_ms": 1755.6768000358716
+      },
+      "latency_ms": 3242.8
+    },
+    {
+      "clause_id": "C003",
+      "clause_label": "§ 3 ust. 1 (Wypowiedzenie umowy o pracę (bez wskazania stażu pracy))",
+      "section_title": "Wypowiedzenie umowy o pracę (bez wskazania stażu pracy)",
+      "clause_text": "1. Strony ustalają, że umowa o pracę zawarta na czas nieokreślony może zostać rozwiązana za 4-tygodniowym okresem wypowiedzenia.",
+      "docx_paragraph_indices": [],
+      "page_number": null,
+      "rule_id": "KP_36_WYPOWIEDZENIE",
+      "rule_name": "Skrócenie ustawowego okresu wypowiedzenia umowy o pracę",
+      "legal_basis": "Art. 36 § 1 k.p.",
+      "domain": "Kodeks pracy",
+      "severity": "WYSOKIE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "brak_danych",
+      "eval_mode": "NUMERIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Paragraf § 3 ust. 1 umowy zawiera postanowienie o 4-tygodniowym okresie wypowiedzenia umowy o pracę, co jest zgodne z art. 36 § 1 Kodeksu Pracy (KP) dla pracowników z co najmniej 3-letnim stażem pracy (36 miesięcy). Ponieważ w tekście umowy nie ma informacji o stażu pracy pracownika, należy przyjąć, że okres wypowiedzenia jest zgodny z przepisami, chyba że w kontekście umowy lub innych jej postanowień wynika inaczej. W takim przypadku, jeśli staż pracy pracownika jest krótszy niż 3 lata, umowa może być uznana za niezgodną z prawem, ale brak danych w tekście umowy uniemożliwia dokładną ocenę. W związku z tym, paragraf nie narusza art. 36 § 1 KP, ale w przypadku wątpliwości należy skonsultować się z prawnikiem.",
+      "zmienne_stanu": {
+        "staz_miesiecy": -1,
+        "okres_wypowiedzenia_tygodnie": 4
+      },
+      "missing_variables": [
+        "staz_miesiecy"
+      ],
+      "control_questions": [
+        "Jaki jest łączny staż pracy Pracownika u danego Pracodawcy (w miesiącach), w tym okresy wcześniejszego zatrudnienia?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 2229.1
+    }
+  ],
+  "disclaimer": "ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy."
+}

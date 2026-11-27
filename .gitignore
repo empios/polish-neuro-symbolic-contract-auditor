@@ -1,0 +1,25 @@
+# Środowisko wirtualne i cache Pythona
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Wagi modeli GGUF i logi serwera llama.cpp (pobierane osobno)
+*.gguf
+*.safetensors
+*.log
+
+# Pobrane zewnętrzne dokumenty gov.pl i katalogi wyników roboczych
+data/real_world_eval/*.pdf
+data/real_world_eval/pac_uokik_*.json
+output_real_world/
+output_benchmark/*.docx
+
+# Tymczasowe pliki Worda i systemu
+~$*.docx
+.DS_Store
+Thumbs.db

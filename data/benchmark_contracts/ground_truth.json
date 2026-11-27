@@ -1,0 +1,142 @@
+{
+  "01_umowa_wdrozeniowa_b2b_ai_saas.docx": {
+    "expected_findings": [
+      {
+        "clause_contains": "w terminie 90 dni",
+        "rule_id": "TERMINY_ZAPLATY_B2B_60_DNI",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "ryczałtowej kary umownej",
+        "rule_id": "KC_483_KARA",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "dokumentacji technicznej",
+        "rule_id": "KC_483_KARA",
+        "status": "ZGODNE"
+      },
+      {
+        "clause_contains": "wszelkich znanych polach",
+        "rule_id": "PA_53_POLA_EKSPLOATACJI",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "12-miesięcznego okresu wypowiedzenia",
+        "rule_id": "PA_68_WYPOWIEDZENIE_LICENCJI",
+        "status": "ZGODNE"
+      },
+      {
+        "clause_contains": "obejmując również szkody wyrządzone",
+        "rule_id": "KC_473_WINY_UMYSLNEJ",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "nie znajduje zastosowania",
+        "rule_id": "KC_473_WINY_UMYSLNEJ",
+        "status": "ZGODNE"
+      },
+      {
+        "clause_contains": "brak automatycznego rejestrowania",
+        "rule_id": "AI_ACT_B2B_LOGI",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "bez konieczności uzyskiwania uprzedniej zgody",
+        "rule_id": "RODO_28_PODPOWIERZENIE",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "nie później niż w terminie 24 godzin",
+        "rule_id": "RODO_33_ZGLOSZENIE_72H",
+        "status": "ZGODNE"
+      }
+    ],
+    "expected_neutral_contains": [
+      "zachowania w ścisłej tajemnicy",
+      "działania Siły Wyższej",
+      "sąd powszechny właściwy"
+    ]
+  },
+  "02_umowa_licencyjna_genai_b2b.pdf": {
+    "expected_findings": [
+      {
+        "clause_contains": "calkowity zakaz wypowiedzenia",
+        "rule_id": "PA_68_WYPOWIEDZENIE_LICENCJI",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "zwalniaja Dostawce z obowiazku oznaczania",
+        "rule_id": "AI_ACT_50_DEEPFAKE_OZNACZENIE",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "w terminie 75 dni",
+        "rule_id": "TERMINY_ZAPLATY_B2B_60_DNI",
+        "status": "WYMAGA_UZUPELNIENIA_FAKTOW"
+      },
+      {
+        "clause_contains": "do 96 godzin",
+        "rule_id": "RODO_33_ZGLOSZENIE_72H",
+        "status": "NARUSZENIE"
+      }
+    ],
+    "expected_neutral_contains": [
+      "Zmiana adresow do korespondencji"
+    ]
+  },
+  "03_klauzule_uokik_i_edge_cases.txt": {
+    "expected_findings": [
+      {
+        "clause_contains": "karę umowną 300 PLN",
+        "rule_id": "KC_483_KARA",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "karę umowną 300 PLN",
+        "rule_id": "KC_473_WINY_UMYSLNEJ",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "celowego i umyślnego działania",
+        "rule_id": "KC_473_WINY_UMYSLNEJ",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "4-tygodniowym okresem wypowiedzenia",
+        "rule_id": "KP_36_WYPOWIEDZENIE",
+        "status": "WYMAGA_UZUPELNIENIA_FAKTOW"
+      }
+    ],
+    "expected_neutral_contains": [
+      "dwóch jednobrzmiących egzemplarzach"
+    ]
+  },
+  "04_umowa_saas_uokik_cesja_it.docx": {
+    "expected_findings": [
+      {
+        "clause_contains": "bezwzględny zakaz cesji",
+        "rule_id": "TERMINY_ZAKAZ_CESJI_MSP",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "wyłącza prawo Zamawiającego do wykonywania praw zależnych",
+        "rule_id": "PA_74_PRAWA_ZALEZNE_IT",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "jednostronnej zmiany regulaminu",
+        "rule_id": "UOKIK_385_JEDNOSTRONNA_ZMIANA",
+        "status": "NARUSZENIE"
+      },
+      {
+        "clause_contains": "przedłuża się automatycznie",
+        "rule_id": "UOKIK_385_AUTO_PRZEDLUZENIE",
+        "status": "NARUSZENIE"
+      }
+    ],
+    "expected_neutral_contains": [
+      "koordynatorów technicznych"
+    ]
+  }
+}

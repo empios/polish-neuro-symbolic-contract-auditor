@@ -1,0 +1,233 @@
+{
+  "generated_at": "2026-11-19T12:36:01",
+  "source_path": "E:\\polski_audytor_neuro_gguf\\audytor_kancelaryjny\\data\\benchmark_contracts\\04_umowa_saas_uokik_cesja_it.docx",
+  "source_format": "docx",
+  "contract_title": "UMOWA SUBSKRYPCYJNA SAAS I ROZWOJU OPROGRAMOWANIA (B2B / JDG)",
+  "context": {
+    "typ_umowy": "subskrypcyjna",
+    "strony_i_role": "MegaRetail S.A. (Zamawiający), CloudDev Studio Jan Kowalski (Dostawca)",
+    "status_msp_vs_duzy": "msp_vs_duzy",
+    "dotyczy_ai_wysokiego_ryzyka": "brak_danych",
+    "dotyczy_tresci_syntetycznych_ai": "brak_danych",
+    "kluczowe_definicje": "brak_danycch",
+    "preamble_excerpt": "UMOWA SUBSKRYPCYJNA SAAS I ROZWOJU OPROGRAMOWANIA (B2B / JDG)\nzawarta pomiędzy MegaRetail S.A. (posiadającą status dużego przedsiębiorcy), zwaną dalej „Zamawiającym”, a CloudDev Studio Jan Kowalski (posiadającym status mikroprzedsiębiorcy / MŚP), zwanym dalej „Dostawcą”."
+  },
+  "summary": {
+    "total_clauses": 5,
+    "not_applicable_clauses": 1,
+    "audited_rule_checks": 5,
+    "violations": 3,
+    "needs_verification": 2,
+    "compliant": 0,
+    "redlines_verified_llm": 1,
+    "redlines_fallback_template": 2,
+    "total_wall_s": 19.27
+  },
+  "findings": [
+    {
+      "clause_id": "C001",
+      "clause_label": "§ 1 ust. 1 (Rozliczenia i zakaz cesji)",
+      "section_title": "Rozliczenia i zakaz cesji",
+      "clause_text": "1. Dostawca nie może przenieść ani dokonać cesji jakichkolwiek wierzytelności pieniężnych wynikających z niniejszej Umowy na osoby trzecie bez uprzedniej pisemnej zgody Zamawiającego (bezwzględny zakaz cesji).",
+      "docx_paragraph_indices": [
+        3
+      ],
+      "page_number": null,
+      "rule_id": "TERMINY_ZAKAZ_CESJI_MSP",
+      "rule_name": "Bezwzględny zakaz cesji wierzytelności wobec wierzyciela MŚP",
+      "legal_basis": "Art. 9a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych",
+      "domain": "B2B / Terminy zapłaty",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 1 ust. 1 (Rozliczenia i zakaz cesji) zawiera bezwzględny zakaz cesji wierzytelności pieniężnych bez uprzedniej pisemnej zgody Zamawiającego. Jednakże, w kontekście Art. 9a ustawy o przeciwdziałaniu nadmiernym opóźnieniom, klauzula ta nie narusza prawa, ponieważ nie wyłącza ani nie ogranicza prawa wierzyciela do przelewu (cesji) wierzytelności w transakcji asymetrycznej, w której dłużnikiem jest duży przedsiębiorca, a wierzycielem MŚP. W takiej sytuacji, zastrzeżenie umowne wyłączające lub ograniczające prawo wierzyciela do przelewu (cesji) wierzytelności jest bezskuteczne, jeżeli zapłata nie nastąpiła w terminie określonym w umowie. Jednakże, brak jest danych dotyczących statusu MŚP/dużego przedsiębiorcy oraz terminu zapłaty, co oznacza,",
+      "zmienne_stanu": {
+        "wierzyciel_msp_dluznik_duzy": "tak",
+        "zakaz_cesji_bez_wyjatku_opoznienia": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "Przelew (cesja) wierzytelności wynikających z niniejszej Umowy wymaga uprzedniej pisemnej zgody drugiej Strony, przy czym ograniczenie to nie ma zastosowania do wierzytelności pieniężnych, których zapłata nie nastąpiła w terminie określonym w Umowie, zgodnie z art. 9a ustawy o przeciwdziałaniu nadmiernym opóźnieniom w transakcjach handlowych.",
+        "raw_llm_redline": "§ 1 ust. 1 (Rozliczenia i zakaz cesji): Dostarczyciel nie może przenieść ani dokonać cesji jakichkolwiek wierzytelności pieniężnych wynikających z niniejszej Umowy na osoby trzecie bez uprzedniej pisemnej zgody Zamawiającego (bezwzględny zakaz cesji).",
+        "rejection_reason": "Ponowny audyt symboliczny nie potwierdził zgodności (kompilator=ZGODNE, model_naruszenie=tak).",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "wierzyciel_msp_dluznik_duzy": "nie",
+          "zakaz_cesji_bez_wyjatku_opoznienia": "tak"
+        },
+        "latency_ms": 1819.101299974136
+      },
+      "latency_ms": 4005.7
+    },
+    {
+      "clause_id": "C002",
+      "clause_label": "§ 2 ust. 1 (Kod źródłowy i prawa zależne)",
+      "section_title": "Kod źródłowy i prawa zależne",
+      "clause_text": "1. Dostawca przenosi na Zamawiającego autorskie prawa majątkowe do programu komputerowego i kodu źródłowego, jednakże wyłącza prawo Zamawiającego do wykonywania praw zależnych, w tym modyfikacji i przeróbek kodu.",
+      "docx_paragraph_indices": [
+        5
+      ],
+      "page_number": null,
+      "rule_id": "PA_74_PRAWA_ZALEZNE_IT",
+      "rule_name": "Przeniesienie praw do oprogramowania z wyłączeniem praw zależnych",
+      "legal_basis": "Art. 46 i art. 74 ust. 4 pkt 2 ustawy o prawie autorskim i prawach pokrewnych",
+      "domain": "B2B / IT / Prawo autorskie",
+      "severity": "WYSOKIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula § 2 ust. 1 (Kod źródłowy i prawa zależne) zawiera podwójne negacje, które wyłączają prawo Zamawiającego do wykonywania praw zależnych, w tym modyfikacji i przeróbek kodu. Jednakże, zgodnie z art. 46 i art. 74 ust. 4 pkt 2 PrAut, samo przeniesienie autorskich praw majątkowych nie przenosi automatycznie prawa do zezwalania na wykonywanie praw zależnych. W związku z tym, klauzula ta nie narusza przepisów prawa autorskiego, ponieważ wyłącza prawo do wykonywania praw zależnych, ale nie ogranicza możliwości modyfikacji i przeróbek kodu w inny sposób (np. poprzez umowę licencyjną).",
+      "zmienne_stanu": {
+        "dotyczy_oprogramowania_lub_kodu": "tak",
+        "wylaczono_prawa_zalezne": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ODRZUCONA_FALLBACK_WZORZEC",
+        "proposed_text": "W ramach wynagrodzenia Wykonawca przenosi na Zamawiającego także wyłączne prawo do zezwalania na wykonywanie autorskich praw zależnych do programu komputerowego i kodu źródłowego, w tym prawo do dokonywania tłumaczeń, przystosowywania, zmian układu oraz wszelkich innych modyfikacji i rozwoju oprogramowania (art. 46 i art. 74 ust. 4 pkt 2 PrAut).",
+        "raw_llm_redline": "§ 2 ust. 1 (Kod źródłowy i prawa zależne): Dostawca przenosi na Zamawiającego autorskie prawa majątkowe do programu komputerowego i kodu źródłowego. Zamawiający ma prawo do modyfikacji i przeróbek kodu, o ile nie narusza to praw osób trzecich i nie jest sprzeczne z warunkami umowy.",
+        "rejection_reason": "Błąd podczas ponownego audytu redline (Unterminated string starting at: line 1 column 20 (char 19)); zastosowano wzorzec ustawowy.",
+        "reaudit_compiler_status": "ERROR",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 2099.9
+    },
+    {
+      "clause_id": "C004",
+      "clause_label": "§ 3 ust. 2 (Zmiana cennika i przedłużenie subskrypcji)",
+      "section_title": "Zmiana cennika i przedłużenie subskrypcji",
+      "clause_text": "2. Umowa zawarta na czas oznaczony 12 miesięcy przedłuża się automatycznie na kolejne 12 miesięcy, a Klient może złożyć sprzeciw wyłącznie listem poleconym zaledwie w ciągu 3 dni przed końcem umowy.",
+      "docx_paragraph_indices": [
+        8
+      ],
+      "page_number": null,
+      "rule_id": "UOKIK_385_AUTO_PRZEDLUZENIE",
+      "rule_name": "Automatyczne przedłużenie umowy z rażąco krótkim oknem rezygnacji",
+      "legal_basis": "Art. 385^3 pkt 18 (w zw. z art. 385^5) k.c. — rejestr klauzul niedozwolonych UOKiK",
+      "domain": "UOKiK / SaaS / JDG",
+      "severity": "SREDNIE",
+      "status": "NARUSZENIE",
+      "compiler_status": "NARUSZENIE",
+      "model_verdict": "tak",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 3 ust. 2 umowy zawiera postanowienie, które może być uznane za niedozwolone zgodnie z art. 385^3 pkt 18 k.c. z powodu rażąco krótkiego terminu na złożenie oświadczenia o nieprzedłużeniu (3 dni przed końcem umowy). Jednakże, brak jest danych dotyczących statusu MŚP vs duży przedsiębiorca oraz informacji o treściach syntetycznych / deepfake, co może wpłynąć na ocenę zgodności z AI Act. W związku z tym, klauzula ta może być uznana za naruszającą przepisy, chyba że strony postanowią inaczej.",
+      "zmienne_stanu": {
+        "automatyczne_przedluzenie_na_czas_oznaczony": "tak",
+        "razaco_utrudniona_rezygnacja": "tak"
+      },
+      "missing_variables": [],
+      "control_questions": [],
+      "redline": {
+        "status": "ZWERYFIKOWANA_LLM",
+        "proposed_text": "2. Umowa zawarta na czas oznaczony 12 miesięcy przedłuża się automatycznie na kolejne 12 miesięcy, a Klient może złożyć sprzeciw w formie pisemnej, nie później niż 30 dni przed końcem umowy.",
+        "raw_llm_redline": "2. Umowa zawarta na czas oznaczony 12 miesięcy przedłuża się automatycznie na kolejne 12 miesięcy, a Klient może złożyć sprzeciw w formie pisemnej, nie później niż 30 dni przed końcem umowy.",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "ZGODNE",
+        "reaudit_variables": {
+          "automatyczne_przedluzenie_na_czas_oznaczony": "tak",
+          "razaco_utrudniona_rezygnacja": "nie"
+        },
+        "latency_ms": 1220.4087999416515
+      },
+      "latency_ms": 3030.0
+    },
+    {
+      "clause_id": "C002",
+      "clause_label": "§ 2 ust. 1 (Kod źródłowy i prawa zależne)",
+      "section_title": "Kod źródłowy i prawa zależne",
+      "clause_text": "1. Dostawca przenosi na Zamawiającego autorskie prawa majątkowe do programu komputerowego i kodu źródłowego, jednakże wyłącza prawo Zamawiającego do wykonywania praw zależnych, w tym modyfikacji i przeróbek kodu.",
+      "docx_paragraph_indices": [
+        5
+      ],
+      "page_number": null,
+      "rule_id": "PA_53_POLA_EKSPLOATACJI",
+      "rule_name": "Przeniesienie praw autorskich bez wskazania pól eksploatacji",
+      "legal_basis": "Art. 41 ust. 2 i art. 53 ustawy o prawie autorskim i prawach pokrewnych",
+      "domain": "B2B / IT / Prawo autorskie",
+      "severity": "KRYTYCZNE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "brak_danych",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "Klauzula zawiera wyraźne przeniesienie autorskich praw majątkowych, ale wyłącza prawo zamawiającego do wykonywania praw zależnych, co jest zgodne z art. 41 ust. 2 i art. 53 PrAut. Wyłączenie to nie narusza przepisów, ponieważ nie jest sprzeczne z wymogiem wyraźnego wymienienia pól eksploatacji. W klauzuli nie ma podwójnego zaprzeczenia ani wyłączeń, które mogłyby być problematyczne.",
+      "zmienne_stanu": {
+        "przeniesienie_praw_autorskich": "tak",
+        "wymieniono_pola_eksploatacji": "brak_danych"
+      },
+      "missing_variables": [
+        "wymieniono_pola_eksploatacji"
+      ],
+      "control_questions": [
+        "Czy konkretne pola eksploatacji zostały wyliczone w innym paragrafie lub załączniku do umowy?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1572.7
+    },
+    {
+      "clause_id": "C003",
+      "clause_label": "§ 3 ust. 1 (Zmiana cennika i przedłużenie subskrypcji)",
+      "section_title": "Zmiana cennika i przedłużenie subskrypcji",
+      "clause_text": "1. Dostawca zastrzega sobie prawo do jednostronnej zmiany regulaminu oraz cennika usług w dowolnym czasie, bez podania przyczyny i bez prawa Klienta do wypowiedzenia umowy.",
+      "docx_paragraph_indices": [
+        7
+      ],
+      "page_number": null,
+      "rule_id": "UOKIK_385_JEDNOSTRONNA_ZMIANA",
+      "rule_name": "Jednostronna zmiana umowy / cennika bez ważnej przyczyny (klauzula abuzywna)",
+      "legal_basis": "Art. 385^3 pkt 10 (w zw. z art. 385^5) k.c. — rejestr klauzul niedozwolonych UOKiK",
+      "domain": "UOKiK / SaaS / JDG",
+      "severity": "WYSOKIE",
+      "status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "compiler_status": "WYMAGA_UZUPELNIENIA_FAKTOW",
+      "model_verdict": "nie",
+      "eval_mode": "LOGIC",
+      "neuro_symbolic_consistent": true,
+      "neuro_symbolic_note": "",
+      "analiza_prawna": "§ 3 ust. 1 (Zmiana cennika i przedłużenie subskrypcji) narusza art. 385^3 pkt 10 k.c., ponieważ:",
+      "zmienne_stanu": {
+        "jednostronna_zmiana_umowy_lub_cennika": "tak",
+        "wskazano_wazne_przyczyny_i_wypowiedzenie": "brak_danych"
+      },
+      "missing_variables": [
+        "wskazano_wazne_przyczyny_i_wypowiedzenie"
+      ],
+      "control_questions": [
+        "Czy umowa zawiera zamknięty katalog ważnych przyczyn zmiany oraz prawo klienta do bezkosztowego wypowiedzenia (istotne przy B2C i JDG z art. 385^5 k.c.)?"
+      ],
+      "redline": {
+        "status": "NIE_WYMAGANA",
+        "proposed_text": "",
+        "raw_llm_redline": "",
+        "rejection_reason": "",
+        "reaudit_compiler_status": "",
+        "reaudit_variables": {},
+        "latency_ms": 0.0
+      },
+      "latency_ms": 1430.9
+    }
+  ],
+  "disclaimer": "ZASTRZEŻENIE PRAWNE: Niniejszy raport został wygenerowany automatycznie w środowisku lokalnym (offline) przez system neuro-symboliczny (Bielik-4.5B + deterministyczny kompilator ustawowy). Wynik stanowi wyłącznie wstępne wsparcie techniczne (triaging ryzyk) i NIE stanowi porady prawnej. Każda diagnoza, brakująca informacja faktyczna oraz proponowany zapis zastępczy wymagają samodzielnej weryfikacji i akceptacji radcy prawnego lub adwokata przed włączeniem do umowy."
+}
