@@ -1,8 +1,8 @@
 """
 Neuro-Symbolic Legal AI Evaluation & Benchmark Harness
 ======================================================
-Configured for `E:\\polski_audytor_neuro_gguf` and `E:\\llama.cpp\\build\\cuda-rtx3090\\bin\\llama-server.exe`.
-Uses the exact state variable schemas from `E:\\polski_audytor_neuro_gguf\\legal_dataset_600.jsonl`.
+Connects to a local `llama-server` instance (`--endpoint`).
+Uses the exact state variable schemas from `data/clause_benchmarks/legal_dataset_600.jsonl`.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 # ==============================================================================
-# 1. EXACT SCHEMAS FROM `E:\polski_audytor_neuro_gguf\legal_dataset_600.jsonl`
+# 1. EXACT SCHEMAS FROM `data/clause_benchmarks/legal_dataset_600.jsonl`
 # ==============================================================================
 
 RULE_SCHEMAS: dict[str, dict[str, str]] = {
@@ -245,10 +245,17 @@ def run_benchmark(endpoint: str, dataset_path: str, variant: str, out_csv: str) 
 
 
 if __name__ == "__main__":
+    repo_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser()
     parser.add_argument("--endpoint", default="http://127.0.0.1:8080")
-    parser.add_argument("--dataset", default=r"E:\polski_audytor_neuro_gguf\legal_dataset_600.jsonl")
+    parser.add_argument(
+        "--dataset",
+        default=str(repo_root / "data" / "clause_benchmarks" / "legal_dataset_600.jsonl"),
+    )
     parser.add_argument("--variant", choices=["A", "B"], default="B")
-    parser.add_argument("--out", default=r"E:\polski_audytor_neuro_gguf\benchmark_results_variant_B.csv")
+    parser.add_argument(
+        "--out",
+        default=str(repo_root / "output_benchmark" / "benchmark_results_variant_B.csv"),
+    )
     args = parser.parse_args()
     run_benchmark(args.endpoint, args.dataset, args.variant, args.out)

@@ -8,10 +8,15 @@ __pycache__/
 build/
 dist/
 
-# Wagi modeli GGUF i logi serwera llama.cpp (pobierane osobno)
+# Wagi modeli, binaria i logi serwera llama.cpp (pobierane osobno)
 *.gguf
 *.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
 *.log
+*.tmp
 
 # Pobrane zewnętrzne dokumenty gov.pl i katalogi wyników roboczych
 data/real_world_eval/*.pdf

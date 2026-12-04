@@ -162,8 +162,14 @@ def _add_common_audit_args(p: argparse.ArgumentParser) -> None:
     )
     p.add_argument("--endpoint", help="URL działającego już llama-server (np. http://127.0.0.1:8089).")
     p.add_argument("--port", type=int, default=8089, help="Port lokalnego llama-server (domyślnie 8089).")
-    p.add_argument("--model", help="Ścieżka do pliku GGUF.")
-    p.add_argument("--server-exe", help="Ścieżka do llama-server.exe.")
+    p.add_argument(
+        "--model",
+        help="Ścieżka do pliku GGUF (domyślnie: AUDYTOR_MODEL_PATH lub ./models/bielik_neuro_audytor_q4_k_m.gguf).",
+    )
+    p.add_argument(
+        "--server-exe",
+        help="Ścieżka do pliku binarnego llama-server (domyślnie: AUDYTOR_SERVER_EXE lub llama-server w PATH).",
+    )
     p.add_argument(
         "--priority-b2b-only",
         action="store_true",

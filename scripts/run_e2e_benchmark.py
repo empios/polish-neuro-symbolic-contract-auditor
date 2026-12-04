@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -22,7 +23,12 @@ from audytor.reporting.exporter import (
 from build_benchmark_docs import build_all
 
 
-def run_benchmark() -> None:
+def run_benchmark(
+    model: str | None = None,
+    server_exe: str | None = None,
+    endpoint: str | None = None,
+    port: int = 8089,
+) -> None:
     bench_dir = ROOT / "data" / "benchmark_contracts"
     out_dir = ROOT / "output_benchmark"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -30,7 +36,11 @@ def run_benchmark() -> None:
     gt_path = build_all(bench_dir)
     gt_all = json.loads(gt_path.read_text(encoding="utf-8"))
 
-    cfg = AuditorConfig(port=8089, verify_redline=True)
+    cfg = AuditorConfig(port=port, verify_redline=True)
+    if model:
+        cfg.model_path = Path(model)
+    if server_exe:
+        cfg.server_exe = Path(server_exe)
     metrics_rows = []
     total_expected = 0
     total_routed_hits = 0
@@ -41,8 +51,12 @@ def run_benchmark() -> None:
     total_redlines_fb = 0
     batch_items = []
 
-    print("Uruchamianie lokalnego llama-server.exe (RTX 3090, Bielik-4.5B GGUF)...")
-    with LlamaServerClient(config=cfg, log_path=out_dir / "llama_server.log") as llm:
+    print("Uruchamianie lokalnego llama-server (Bielik-4.5B GGUF)...")
+    with LlamaServerClient(
+        config=cfg,
+        external_endpoint=endpoint,
+        log_path=None if endpoint else out_dir / "llama_server.log",
+    ) as llm:
         auditor = ContractAuditor(
             llm=llm,
             use_llm_router=True,
@@ -132,4 +146,15 @@ def run_benchmark() -> None:
 
 
 if __name__ == "__main__":
-    run_benchmark()
+    parser = argparse.ArgumentParser(description="Benchmark End-to-End dla audytor_kancelaryjny.")
+    parser.add_argument("--model", help="Ścieżka do pliku GGUF (lub zmienna AUDYTOR_MODEL_PATH).")
+    parser.add_argument("--server-exe", help="Ścieżka do llama-server (lub zmienna AUDYTOR_SERVER_EXE).")
+    parser.add_argument("--endpoint", help="URL działającego już llama-server.")
+    parser.add_argument("--port", type=int, default=8089, help="Port lokalnego llama-server.")
+    cli_args = parser.parse_args()
+    run_benchmark(
+        model=cli_args.model,
+        server_exe=cli_args.server_exe,
+        endpoint=cli_args.endpoint,
+        port=cli_args.port,
+    )

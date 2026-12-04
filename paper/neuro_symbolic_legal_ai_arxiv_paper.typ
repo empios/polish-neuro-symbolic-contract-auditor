@@ -85,7 +85,7 @@
       #v(1.5pt)
       #text(size: 7.9pt, fill: luma(60))[
         Independent Researcher | CodeWorks, Poland (#raw("https://codeworks-it.pl"))\
-        Preprint (arXiv: #raw("cs.CL") / #raw("cs.AI")) | Code & Benchmark Suite: #raw("https://github.com/empios/polish-neuro-symbolic-contract-auditor")
+        Preprint | Code & Benchmark Suite: #raw("https://github.com/empios/polish-neuro-symbolic-contract-auditor")
       ]
     ]
     #v(3.5pt)

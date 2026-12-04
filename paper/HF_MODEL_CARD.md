@@ -22,6 +22,8 @@ tags:
 # Bielik-4.5B-Neuro-Audytor-GGUF (`Q4_K_M`)
 
 **Author:** Paweł Włodarczyk — Independent Researcher | [CodeWorks](https://codeworks-it.pl)  
+**Preprint (Zenodo, EN & PL PDF):** [https://zenodo.org/records/24833816](https://zenodo.org/records/24833816)  
+**Hugging Face Model:** [`empios/bielik-4.5b-neuro-audytor-q4_k_m`](https://huggingface.co/empios/bielik-4.5b-neuro-audytor-q4_k_m)  
 **Code & Full Pipeline (GitHub):** [`empios/polish-neuro-symbolic-contract-auditor`](https://github.com/empios/polish-neuro-symbolic-contract-auditor)  
 **Base Model:** [`speakleash/Bielik-4.5B-v3.0-Instruct`](https://huggingface.co/speakleash/Bielik-4.5B-v3.0-Instruct) (Apache-2.0, SpeakLeash & ACK Cyfronet AGH)  
 **Format:** `GGUF` (`Q4_K_M`, `2.88 GB` — runs locally in `< 4 GB VRAM` via `llama.cpp`)
@@ -48,7 +50,8 @@ In production (`audytor_kancelaryjny`), the model is paired with:
 > **Important:** Use the `/completion` endpoint with ChatML formatting and flat per-rule `json_schema` (see the companion GitHub repository `audytor_kancelaryjny`), avoiding `/v1/chat/completions` grammar-stack issues on pipe tokens.
 
 ```powershell
-llama-server.exe -m bielik_neuro_audytor_q4_k_m.gguf --host 127.0.0.1 --port 8089 -ngl 99 -c 8192 -np 1
+hf download empios/bielik-4.5b-neuro-audytor-q4_k_m bielik_neuro_audytor_q4_k_m.gguf --local-dir ./models
+llama-server -m ./models/bielik_neuro_audytor_q4_k_m.gguf --host 127.0.0.1 --port 8089 -ngl 99 -c 8192 -np 1
 ```
 
 ## Limitations & Legal Disclaimer

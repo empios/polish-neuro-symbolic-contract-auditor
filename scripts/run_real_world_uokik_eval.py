@@ -8,6 +8,7 @@ i sprawdza nasz 100% lokalny pipeline na RTX 3090.
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import time
@@ -62,7 +63,12 @@ def fetch_pac_sample(cache_path: Path) -> list[dict]:
     return rows
 
 
-def main() -> None:
+def main(
+    model: str | None = None,
+    server_exe: str | None = None,
+    endpoint: str | None = None,
+    port: int = 8089,
+) -> None:
     cache_path = ROOT / "data" / "real_world_eval" / "pac_uokik_balanced_1200.json"
     out_path = ROOT / "output_real_world" / "uokik_pac_eval.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -96,11 +102,19 @@ def main() -> None:
         status_msp_vs_duzy="brak_danych",
     )
 
-    cfg = AuditorConfig(port=8089, verify_redline=True)
+    cfg = AuditorConfig(port=port, verify_redline=True)
+    if model:
+        cfg.model_path = Path(model)
+    if server_exe:
+        cfg.server_exe = Path(server_exe)
     results = []
     tp = fp = tn = fn = flagged_verify_abusive = flagged_verify_safe = 0
 
-    with LlamaServerClient(config=cfg, log_path=out_path.parent / "llama_server_uokik.log") as llm:
+    with LlamaServerClient(
+        config=cfg,
+        external_endpoint=endpoint,
+        log_path=None if endpoint else out_path.parent / "llama_server_uokik.log",
+    ) as llm:
         auditor = ContractAuditor(
             llm=llm,
             enabled_rules=TARGET_RULES,
@@ -183,4 +197,15 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Ewaluacja PAC/UOKiK dla audytor_kancelaryjny.")
+    parser.add_argument("--model", help="Ścieżka do pliku GGUF (lub zmienna AUDYTOR_MODEL_PATH).")
+    parser.add_argument("--server-exe", help="Ścieżka do llama-server (lub zmienna AUDYTOR_SERVER_EXE).")
+    parser.add_argument("--endpoint", help="URL działającego już llama-server.")
+    parser.add_argument("--port", type=int, default=8089, help="Port lokalnego llama-server.")
+    cli_args = parser.parse_args()
+    main(
+        model=cli_args.model,
+        server_exe=cli_args.server_exe,
+        endpoint=cli_args.endpoint,
+        port=cli_args.port,
+    )

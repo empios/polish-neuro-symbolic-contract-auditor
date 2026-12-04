@@ -13,6 +13,7 @@ import re
 import time
 import urllib.request
 from collections import defaultdict
+from pathlib import Path
 from typing import Any
 
 from eval_neuro_symbolic_bielik import RULE_SCHEMAS, weryfikuj_przepis
@@ -257,12 +258,19 @@ def run_eval(endpoint: str, dataset_path: str, mode: str, per_class: int, out_pr
 
 
 if __name__ == "__main__":
+    repo_root = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser()
     parser.add_argument("--endpoint", default="http://127.0.0.1:8080")
-    parser.add_argument("--dataset", default=r"E:\polski_audytor_neuro_gguf\legal_dataset_600.jsonl")
+    parser.add_argument(
+        "--dataset",
+        default=str(repo_root / "data" / "clause_benchmarks" / "legal_dataset_600.jsonl"),
+    )
     parser.add_argument("--modes", nargs="+", default=["A", "B", "C"])
     parser.add_argument("--per-class", type=int, default=1)
-    parser.add_argument("--out-prefix", default=r"C:\Users\pawel\.gemini\antigravity\scratch\legal-ai-paper\live_eval")
+    parser.add_argument(
+        "--out-prefix",
+        default=str(repo_root / "output_benchmark" / "live_eval"),
+    )
     args = parser.parse_args()
 
     summaries = []

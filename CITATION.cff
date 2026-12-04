@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, compiler, or benchmark suite, please cite the accompanying preprint."
+message: "If you use this software, compiler, model, or benchmark suite, please cite the accompanying Zenodo preprint."
 title: "Neuro-Symbolic Legal AI with Verifiable Rewards: Zero-Human-Data Contract Auditing and Three-Valued Full-Document Verification for Polish Law and the EU AI Act"
 type: software
 authors:
@@ -8,8 +8,16 @@ authors:
     affiliation: "Independent Researcher | CodeWorks (codeworks-it.pl)"
     website: "https://codeworks-it.pl"
 repository-code: "https://github.com/empios/polish-neuro-symbolic-contract-auditor"
-url: "https://codeworks-it.pl"
+url: "https://zenodo.org/records/24833816"
+identifiers:
+  - type: url
+    value: "https://zenodo.org/records/24833816"
+    description: "Preprint (EN + PL PDF) published on Zenodo"
+  - type: url
+    value: "https://huggingface.co/empios/bielik-4.5b-neuro-audytor-q4_k_m"
+    description: "Quantized GGUF model (Q4_K_M, Apache 2.0, derived from speakleash/Bielik-4.5B-v3.0-Instruct)"
 license: MIT
+version: "1.0.0"
 year: 2026
 keywords:
   - neuro-symbolic-ai
@@ -22,3 +30,14 @@ keywords:
   - gbnf
   - grpo
   - llama-cpp
+preferred-citation:
+  type: report
+  title: "Neuro-Symbolic Legal AI with Verifiable Rewards: Zero-Human-Data Contract Auditing and Three-Valued Full-Document Verification for Polish Law and the EU AI Act"
+  authors:
+    - family-names: "Włodarczyk"
+      given-names: "Paweł"
+      affiliation: "Independent Researcher | CodeWorks (codeworks-it.pl)"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  url: "https://zenodo.org/records/24833816"

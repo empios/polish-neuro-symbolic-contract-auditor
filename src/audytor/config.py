@@ -2,14 +2,34 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import os
+import shutil
+from dataclasses import dataclass, field
 from pathlib import Path
+
+
+def _default_model_path() -> Path:
+    env_val = os.environ.get("AUDYTOR_MODEL_PATH")
+    if env_val:
+        return Path(env_val)
+    return Path("models") / "bielik_neuro_audytor_q4_k_m.gguf"
+
+
+def _default_server_exe() -> Path:
+    env_val = os.environ.get("AUDYTOR_SERVER_EXE")
+    if env_val:
+        return Path(env_val)
+    for candidate in ("llama-server", "llama-server.exe"):
+        found = shutil.which(candidate)
+        if found:
+            return Path(found)
+    return Path("llama-server.exe" if os.name == "nt" else "llama-server")
 
 
 @dataclass(slots=True)
 class AuditorConfig:
-    model_path: Path = Path(r"E:\polski_audytor_neuro_gguf\bielik_neuro_audytor_q4_k_m.gguf")
-    server_exe: Path = Path(r"E:\llama.cpp\build\cuda-rtx3090\bin\llama-server.exe")
+    model_path: Path = field(default_factory=_default_model_path)
+    server_exe: Path = field(default_factory=_default_server_exe)
     host: str = "127.0.0.1"
     port: int = 8089
     n_gpu_layers: int = 99

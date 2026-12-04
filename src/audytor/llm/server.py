@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -46,13 +47,26 @@ class LlamaServerClient:
             self._wait_for_health(timeout_s=15.0)
             return
 
-        if not self.config.server_exe.exists():
-            raise FileNotFoundError(f"Nie znaleziono llama-server.exe: {self.config.server_exe}")
+        resolved_server = self.config.server_exe
+        if not resolved_server.exists():
+            which_server = shutil.which(str(resolved_server))
+            if which_server:
+                resolved_server = Path(which_server)
+            else:
+                raise FileNotFoundError(
+                    f"Nie znaleziono llama-server: {self.config.server_exe}. "
+                    "Podaj --server-exe lub ustaw zmienną środowiskową AUDYTOR_SERVER_EXE."
+                )
         if not self.config.model_path.exists():
-            raise FileNotFoundError(f"Nie znaleziono modelu GGUF: {self.config.model_path}")
+            raise FileNotFoundError(
+                f"Nie znaleziono modelu GGUF: {self.config.model_path}. "
+                "Pobierz go poleceniem `hf download empios/bielik-4.5b-neuro-audytor-q4_k_m "
+                "bielik_neuro_audytor_q4_k_m.gguf --local-dir ./models` "
+                "lub podaj --model / zmienną AUDYTOR_MODEL_PATH."
+            )
 
         cmd = [
-            str(self.config.server_exe),
+            str(resolved_server),
             "-m", str(self.config.model_path),
             "--host", self.config.host,
             "--port", str(self.config.port),
